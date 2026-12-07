@@ -3,12 +3,13 @@
   "role": "AI Engineer",
   "location": "Noida, India",
   "hero": {
-    "lead": "I build AI systems that can show where an answer came from."
+    "lead": "I build AI applications for search, document processing, and recommendations.",
+    "summary": "Python and FastAPI services, evaluated retrieval systems, and practical tools for business users."
   },
   "about": {
     "paragraphs": [
-      "I started with datasets and Flutter screens. Working on both gave me a habit I still use. I follow an input all the way to the person who gets the result. In a support assistant, that means opening the source FAQ behind a reply. In a recommendation engine, it means checking why a product reached the top.",
-      "I’m based in Noida. My engineering work spans search, document extraction, recommendations, and computer vision. I currently work in AI consulting, bringing those engineering habits to conversations with business users."
+      "I’m an AI engineer working across retrieval, document processing, recommendations, and business-facing applications. My work connects Python services and machine learning with interfaces people can use.",
+      "At Cosmo First Group, I’ve worked across AI engineering and AI adoption. I focus on understanding the workflow, validating the output, and making each system’s decisions easier to inspect."
     ]
   },
   "experience": [
@@ -16,25 +17,25 @@
       "company": "Cosmo Ferrites · Cosmo First Group",
       "title": "Senior Executive, AI Consultant",
       "dates": "Jul 2026 – present",
-      "body": "I work on applied AI adoption and prototype tools for business users. I bring a developer’s perspective to conversations about which problems are worth solving and what a useful result would look like."
+      "body": "I build AI tools and workflows for business teams, including dashboards, an internal CMS, and the Cosmo AI Library. I translate recurring business needs into usable prototypes and structured workflows."
     },
     {
       "company": "Zigly Pet Care and Cosmo Films · Cosmo First Group",
       "title": "Junior AI / Generative AI Engineer",
       "dates": "Nov 2025 – Jun 2026",
-      "body": "I worked as a junior engineer across two Cosmo First Group businesses. The role gave me hands-on experience with Python services, applied machine learning, and evaluating model outputs before handing them to a user."
+      "body": "I built FAQ retrieval assistants, veterinary document extraction APIs, a purchase-history recommendation engine, and a pet-image classification prototype. I used structured outputs and offline evaluation to check system behavior."
     },
     {
       "company": "Lloyd Group of Institutions",
       "title": "Software Developer, Flutter",
       "dates": "Jul – Dec 2024",
-      "body": "I built reusable Flutter widgets in Dart, managed application state with Provider, and connected authentication flows to REST APIs. That work taught me to treat the interface and its underlying service as one user experience."
+      "body": "I built reusable Flutter components, managed application state with Provider, and integrated REST authentication flows."
     },
     {
       "company": "Ethical Edufabrica Pvt. Ltd.",
       "title": "AI / Machine Learning Intern",
       "dates": "May – Jun 2024",
-      "body": "I explored and cleaned datasets with pandas and NumPy, selected features, and evaluated scikit-learn models. Working through those steps gave me a foundation in understanding inputs before choosing a model."
+      "body": "I prepared datasets with pandas and NumPy, selected features, and evaluated scikit-learn models."
     }
   ],
   "projects": [
@@ -42,7 +43,7 @@
       "id": "pawsupport",
       "title": "PawSupport",
       "category": "Retrieval and evaluation",
-      "intro": "A pet-care assistant that traces a customer’s question back to an approved FAQ.",
+      "intro": "A pet-care assistant that routes questions to approved FAQs using exact, semantic, and alias matching.",
       "paragraphs": [
         "Customers can ask about the same policy in different words. I built a router that tries an exact FAQ match, a semantic match, and an alias lookup. When it finds a suitable FAQ, the language model can rephrase the approved answer.",
         "To check the router, I used a labeled offline test set. Each answerable example points to its expected FAQ identifier. The evaluation can catch a persuasive reply that came from the wrong policy. Other examples check whether the system declines a question outside its scope."
@@ -67,13 +68,16 @@
           "url": "https://github.com/Dishank25/ZiglyPawSupport/blob/main/evaluation/test_cases_v1_strict.json"
         }
       ],
-      "diagram": "assets/faq-routing.svg"
+      "diagram": "assets/faq-routing.svg",
+      "featured": true,
+      "status": "Portfolio prototype",
+      "result": "Documented offline evaluation: 53/53 strict FAQ-key tests and 62/63 response-behavior tests passed."
     },
     {
       "id": "supportpilot",
       "title": "SupportPilot",
       "category": "Semantic search and APIs",
-      "intro": "A support API with an explicit decision about when it has enough evidence to answer.",
+      "intro": "A FastAPI support service that retrieves FAQs from ChromaDB and checks a similarity threshold before answering.",
       "paragraphs": [
         "A request enters through FastAPI. A rule-based agent labels the intent, and ChromaDB returns three candidate FAQs. The retrieval agent turns the closest result’s cosine distance into a score and checks it against a threshold.",
         "A strong match supplies context for the language model. A weak match takes a fixed fallback path and skips the generation call. Separating retrieval from response generation makes that decision easy to trace in the code."
@@ -99,16 +103,19 @@
         }
       ],
       "diagram": "assets/confidence-gate.svg",
-      "demo": "confidence"
+      "demo": "confidence",
+      "featured": true,
+      "status": "Portfolio prototype",
+      "result": "Weak matches take a fixed fallback path without calling the language model."
     },
     {
       "id": "abyssal-portfolio",
       "title": "Abyssal Observatory",
       "category": "Python web development",
-      "intro": "The Django application behind this portfolio, with an animated GitHub profile and a static edition for GitHub Pages.",
+      "intro": "A Python and Django portfolio with individual case studies and a static export for GitHub Pages.",
       "paragraphs": [
         "Every project has its own Django route. The homepage lists the studies and opens them directly. A single structured content file supplies the project summaries and detail pages.",
-        "A Django management command renders the same routes and gathers the artwork into a portable static site. The character’s breathing loops automatically, while scroll lighting and other background effects are adjusted for visitors who prefer reduced motion.",
+        "A Django management command renders the same routes and gathers the artwork into a portable static site. The responsive interface keeps project evidence and career details prominent, with a restrained animated illustration and reduced-motion support.",
         "The floating robot answers visitors’ questions by searching the published portfolio in their browser. It can follow a question about a project back to the case study. Visitors can also switch between Abyss and Daylight in the menu and keep their preferred theme when they open another project."
       ],
       "tags": [
@@ -122,13 +129,16 @@
           "label": "Django repository",
           "url": "https://github.com/Dishank25/abyssal-portfolio"
         }
-      ]
+      ],
+      "featured": false,
+      "status": "Portfolio application",
+      "result": "One structured content source powers the Django pages and their static edition."
     },
     {
       "id": "veterinary-records",
       "title": "Veterinary document extraction",
       "category": "Structured data",
-      "intro": "A FastAPI service that turns veterinary PDFs into a workbook with separate record types.",
+      "intro": "A FastAPI pipeline that extracts and validates pet, treatment, and follow-up records from veterinary PDFs.",
       "paragraphs": [
         "A veterinary document can hold a pet’s details, its treatment, and its next follow-up in the same file. I built a service that extracts those records, validates the fields, and writes each record type to its own Excel sheet. The structure lets a reviewer inspect a follow-up without reading the whole PDF again."
       ],
@@ -138,13 +148,16 @@
         "PDF extraction",
         "Structured outputs"
       ],
-      "links": []
+      "links": [],
+      "featured": true,
+      "status": "Applied AI project",
+      "result": "Validated record types are exported to separate Excel sheets for review."
     },
     {
       "id": "recommendations",
       "title": "Product recommendations",
       "category": "Applied machine learning",
-      "intro": "A purchase-history recommender that distinguishes repeat demand from one unusually large order.",
+      "intro": "A purchase-history recommender using cosine similarity and order-frequency ranking.",
       "paragraphs": [
         "I used cosine similarity to find customers with similar purchase histories, then collected products their peers had bought. Ranking by quantity gave occasional bulk purchases too much influence. I switched the ranking signal to order frequency and excluded anything the customer had already purchased."
       ],
@@ -153,13 +166,16 @@
         "Cosine similarity",
         "Ranking"
       ],
-      "links": []
+      "links": [],
+      "featured": true,
+      "status": "Applied ML project",
+      "result": "Developed on approximately 188K sales records; excludes products a customer has already purchased."
     },
     {
       "id": "breed-identification",
       "title": "Pet breed identification",
       "category": "Computer vision prototype",
-      "intro": "An image API that returns an explicit unknown result when the model has low confidence.",
+      "intro": "A pet-image API using GPT-4o Vision, input validation, and structured predictions.",
       "paragraphs": [
         "I prototyped a service that accepts a pet photo and asks GPT-4o Vision for a structured prediction. I checked the image input, validated the model’s JSON, and mapped low reported confidence to an unknown result. A caller can handle that outcome directly instead of treating every prediction as a definite breed."
       ],
@@ -168,13 +184,16 @@
         "Structured outputs",
         "Input validation"
       ],
-      "links": []
+      "links": [],
+      "featured": false,
+      "status": "Computer vision prototype",
+      "result": "Low model-reported confidence returns an explicit unknown result."
     },
     {
       "id": "job-portal",
       "title": "Student & Recruiter Job Portal",
       "category": "Flutter · Mobile development",
-      "intro": "A two-sided Flutter app for browsing openings, posting jobs or internships, and reviewing applications.",
+      "intro": "A shared Flutter app snapshot covering job search, opportunity posting, and applicant review.",
       "paragraphs": [
         "A student can move from search to an opening and start an application. A separate recruiter flow collects the role, skills, and screening questions for a job or internship posting. Recruiters can also open a list of applicants to review.",
         "This repository hosts a shared app snapshot originally committed by an109. Its dependency configuration connects the screens to repositories, use cases, and BLoCs. Listings and applications need access to the configured backend."
@@ -202,13 +221,16 @@
       "related": {
         "id": "job-discovery",
         "title": "Flutter Job Discovery"
-      }
+      },
+      "featured": false,
+      "status": "Shared Flutter app snapshot",
+      "result": "Student and recruiter flows connect to repositories, use cases, and BLoCs."
     },
     {
       "id": "job-discovery",
       "title": "Flutter Job Discovery",
       "category": "Flutter · Candidate experience",
-      "intro": "A related job-portal snapshot focused on skills onboarding, search filters, and the candidate’s application flow.",
+      "intro": "A related Flutter snapshot for skills onboarding, job filters, and candidate applications.",
       "paragraphs": [
         "The candidate’s signup flow groups skills and subskills by domain. When looking for a role, the candidate can set location and work-experience filters, then open the job details.",
         "This snapshot shares code with the Student & Recruiter Job Portal. Its candidate flow exposes a useful state transition: the job details screen listens for the application result while a dedicated BLoC handles the submission event. Live listings and submissions depend on the configured backend."
@@ -236,13 +258,16 @@
       "related": {
         "id": "job-portal",
         "title": "Student & Recruiter Job Portal"
-      }
+      },
+      "featured": false,
+      "status": "Related Flutter app snapshot",
+      "result": "A dedicated BLoC handles application submissions and exposes their result to the interface."
     },
     {
       "id": "terminal-tic-tac-toe",
       "title": "Terminal Tic-Tac-Toe",
       "category": "Python · Game logic",
-      "intro": "A standard-library Python game that lets a human play tic-tac-toe against a computer in the terminal.",
+      "intro": "A terminal game built with Python’s standard library and a simple computer opponent.",
       "paragraphs": [
         "Squares are numbered from one to nine. The human plays X and chooses an available square. The computer plays O by choosing randomly from the spaces still open.",
         "The game checks rows, columns, and diagonals to detect a win and recognizes a draw when the board fills. The board, opponent logic, and turn loop are small enough to follow in one Python file."
@@ -261,41 +286,76 @@
           "label": "Read the game loop",
           "url": "https://github.com/Dishank25/python_project/blob/main/TIC%20TAC%20TOE%20GAME/main.py"
         }
-      ]
+      ],
+      "featured": false,
+      "status": "Early Python exercise",
+      "result": "Validates available moves and detects wins and draws."
     }
   ],
   "skills": [
     {
       "title": "Retrieval and evaluation",
-      "body": "I use embeddings, semantic search, and ChromaDB to find relevant source material. Labeled queries and expected FAQ identifiers make retrieval behavior testable."
+      "body": "I use embeddings, semantic search, and ChromaDB to find relevant source material. Labeled queries and expected FAQ identifiers make retrieval behavior testable.",
+      "tools": [
+        "Embeddings",
+        "Semantic search",
+        "ChromaDB",
+        "RAG",
+        "Offline evaluation"
+      ]
     },
     {
       "title": "Python applications",
-      "body": "I use Django to render this portfolio and FastAPI to build REST services. I validate structured data with Pydantic and build interfaces with Streamlit. Git and structured logging help me trace changes and inspect requests."
+      "body": "I use Django to render this portfolio and FastAPI to build REST services. I validate structured data with Pydantic and build interfaces with Streamlit. Git and structured logging help me trace changes and inspect requests.",
+      "tools": [
+        "Python",
+        "FastAPI",
+        "Django",
+        "Pydantic",
+        "Streamlit",
+        "REST APIs",
+        "Git"
+      ]
     },
     {
       "title": "Machine learning and data",
-      "body": "I use pandas and NumPy to prepare data, scikit-learn for machine learning, and cosine similarity and ranking for collaborative filtering."
+      "body": "I use pandas and NumPy to prepare data, scikit-learn for machine learning, and cosine similarity and ranking for collaborative filtering.",
+      "tools": [
+        "pandas",
+        "NumPy",
+        "scikit-learn",
+        "Collaborative filtering",
+        "Cosine similarity"
+      ]
     },
     {
       "title": "Interface development",
-      "body": "I’ve built Flutter applications in Dart, using Provider for state management and REST integrations for authentication."
+      "body": "I’ve built Flutter applications in Dart, using Provider for state management and REST integrations for authentication.",
+      "tools": [
+        "Flutter",
+        "Dart",
+        "Provider",
+        "BLoC",
+        "REST integrations"
+      ]
     }
   ],
   "education": [
     {
+      "kind": "degree",
       "title": "B.Tech in Computer Science and Engineering",
       "institution": "United College of Engineering and Research, Greater Noida",
       "date": "2020 – 2024"
     },
     {
-      "title": "Generative AI with NLP, Agentic AI and Fine Tuning",
-      "institution": "Euron",
-      "date": "Apr 2025"
+      "kind": "exchange",
+      "title": "Student exchange program",
+      "institution": "Thailand",
+      "date": ""
     }
   ],
   "contact": {
-    "body": "If you’re building an AI product around search, structured documents, or recommendations, I’d enjoy hearing what a good answer needs to look like for your users.",
+    "body": "I’m interested in AI engineering, data science, and forward-deployed engineering opportunities. Get in touch to discuss a role or a project.",
     "links": [
       {
         "label": "LinkedIn",

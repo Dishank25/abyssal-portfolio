@@ -8,18 +8,18 @@
   <meta name="description" content="{% block description %}AI engineer in Noida building search, document extraction, and recommendation systems. Explore technical case studies, experience, and selected code.{% endblock %}">
   <link rel="icon" type="image/svg+xml" href="{% asset_url 'assets/manta-mark.svg' %}">
   <script src="{% asset_url 'navigation.js' %}"></script>
-  <link rel="stylesheet" href="{% asset_url 'site.css' %}?v=section-5">
+  <link rel="stylesheet" href="{% asset_url 'site.css' %}?v=professional-1">
   {% block head %}{% endblock %}
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header{% block header_class %}{% endblock %}">
     <div class="header-inner">
-      <span class="observatory-mark" aria-hidden="true">{% include 'portfolio/manta.html' %}</span>
+      <a class="observatory-mark" href="{% page_url 'home' %}#top" aria-label="Portfolio home">{% include 'portfolio/manta.html' %}<span class="header-label">Engineering portfolio</span></a>
       <div class="site-menu">
         <button class="menu-toggle" type="button" popovertarget="site-menu-panel"
                 aria-label="Menu" aria-controls="site-menu-panel" aria-expanded="false">
-          <span class="menu-glyph" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>Menu</span><span class="menu-glyph" aria-hidden="true"><i></i><i></i><i></i></span>
         </button>
         <div class="menu-sheet" id="site-menu-panel" popover="auto">
           <nav class="main-nav" aria-label="Main navigation">
@@ -43,10 +43,8 @@
   {% block main %}{% endblock %}
   <footer>
     <div class="shell">
-      <a class="brand" href="{% page_url 'home' %}#top">
-        {% include 'portfolio/manta.html' %}<span>{{ site.name }}</span>
-      </a>
-      <a class="return" href="#top">Back to the surface</a>
+      <span>{{ site.name }} · AI engineering</span>
+      <a class="return" href="#top">Back to top</a>
     </div>
   </footer>
   {% include "portfolio/assistant.html" %}

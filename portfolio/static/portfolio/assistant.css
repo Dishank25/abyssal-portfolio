@@ -218,3 +218,13 @@ html[data-theme="daylight"] .guide-launch {
   .guide-dock[data-state="greeting"] .abby-greeting { transition: none; }
 }
 @media print { .guide-dock { display: none !important; } }
+
+/* Compact, optional portfolio guide. The visitor chooses when to open it. */
+.guide-dock { --guide-gap: 20px; }
+.guide-launch { border-radius: 8px; padding: 4px 13px 4px 5px; gap: 5px; }
+.guide-bot { width: 38px; height: 38px; animation: none; }
+.guide-launch-text { font-size: 13px; }
+.guide-panel { border-radius: 10px; }
+.guide-head h2 { font-size: 18px; }
+:root[data-theme="daylight"] .guide-launch { color: var(--text); background: var(--ink); border-color: var(--rule); }
+@media(max-width:500px) { .guide-dock { --guide-gap: 12px; } .guide-launch { padding: 3px 11px 3px 4px; } }

@@ -1,6 +1,7 @@
 {% load portfolio_urls %}
 <div class="project-detail">
   <p class="case-lead">{{ project.intro }}</p>
+  <dl class="case-summary"><div><dt>Project type</dt><dd>{{ project.status }}</dd></div><div><dt>Evidence and scope</dt><dd>{{ project.result }}</dd></div></dl>
   {% if project.diagram %}
     <img class="case-diagram" src="{% asset_url project.diagram %}" alt="" loading="lazy" width="640" height="330">
   {% endif %}

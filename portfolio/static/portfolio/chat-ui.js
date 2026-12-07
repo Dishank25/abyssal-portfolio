@@ -415,6 +415,7 @@
   });
 
   function shouldFlyOnArrival() {
+    if (widget.dataset.autoFlight === 'false') return false;
     const entry = performance.getEntriesByType('navigation')[0];
     const type = entry ? entry.type : performance.navigation && performance.navigation.type;
     if (type === 'reload' || type === 1) return true;
