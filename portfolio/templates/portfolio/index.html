@@ -2,7 +2,7 @@
 {% load portfolio_urls %}
 {% block head %}
   <link rel="preload" href="{% asset_url 'assets/observatory-breathing.svg' %}" as="image">
-  <script defer src="{% asset_url 'site.js' %}?v=professional-1"></script>
+  <script defer src="{% asset_url 'site.js' %}?v=professional-2"></script>
 {% endblock %}
 {% block main %}
 <main id="main">
@@ -11,25 +11,26 @@
       <p class="eyebrow">{{ site.role }} · {{ site.location }}</p>
       <h1 id="hero-title">Dishank Jain</h1>
       <p class="hero-lead">{{ site.hero.lead }}</p>
-      <p class="hero-summary">Python services, evaluated retrieval, and practical software for business workflows.</p>
+      <p class="hero-summary">{{ site.hero.summary }}</p>
       <div class="hero-actions">
         <a class="action action-primary" href="#work">View my works</a>
         <a class="action" href="#contact">Get in touch</a>
       </div>
-      <p class="hero-specialties">AI engineering <span>Machine learning</span> Python development</p>
+      <p class="hero-specialties">Python <span>FastAPI</span> Django <span>Machine learning</span></p>
     </div>
     <figure class="hero-visual">
       <div class="hero-image"><img src="{% asset_url 'assets/observatory-breathing.svg' %}" data-fallback="{% asset_url 'assets/observatory.webp' %}" alt="Dishank’s illustrated character in the Abyssal Observatory." width="1920" height="711" fetchpriority="high"></div>
-      <figcaption><span>Abyssal Observatory</span><span>A personal perspective on engineering</span></figcaption>
+      <figcaption><span>AI engineering portfolio</span><span>Search, data and applications</span></figcaption>
     </figure>
   </section>
   <section class="evidence shell" aria-label="Project evidence">
-    <a href="{% page_url 'study' 'pawsupport' %}"><strong>53/53</strong><span>Strict FAQ-key tests passed<small>PawSupport · documented offline evaluation</small></span></a>
-    <a href="{% page_url 'study' 'pawsupport' %}"><strong>62/63</strong><span>Response-behavior tests passed<small>PawSupport · documented offline evaluation</small></span></a>
-    <a href="{% page_url 'study' 'recommendations' %}"><strong>~188K</strong><span>Sales records used<small>Product recommendation project</small></span></a>
+    <a href="{% page_url 'study' 'pawsupport' %}"><strong>53/53</strong><span>Strict FAQ-key tests passed<small>Also 62/63 behavior tests · offline evaluation</small></span></a>
+    <a href="{% page_url 'study' 'recommendations' %}"><strong>~188K</strong><span>Sales records used<small>Purchase-history recommendation engine</small></span></a>
+    <a href="{% page_url 'study' 'abyssal-portfolio' %}"><strong>9</strong><span>Project case studies<small>Python, applied AI and mobile development</small></span></a>
   </section>
-  <section id="work" class="work shell section" aria-labelledby="work-title">
-    <div class="section-intro"><div><p class="eyebrow">Projects</p><h2 id="work-title">My works</h2></div><p>Applied AI projects with the implementation, evaluation, and trade-offs behind each one.</p></div>
+  <section id="work" class="work shell section section-grid" aria-labelledby="work-title">
+    <div class="section-head"><p class="eyebrow">Project portfolio</p><h2 id="work-title">My works</h2><p>Implementation, evaluation and engineering decisions across applied AI and software.</p></div>
+    <div class="work-content">
     <div class="featured-projects">
       {% for project in site.projects %}{% if project.featured %}
         <article class="project" id="{{ project.id }}">
@@ -53,6 +54,7 @@
           </a>
         </article>
       {% endif %}{% endfor %}
+    </div>
     </div>
   </section>
   <section class="about section" id="about" aria-labelledby="about-title">

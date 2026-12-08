@@ -221,10 +221,13 @@ html[data-theme="daylight"] .guide-launch {
 
 /* Compact, optional portfolio guide. The visitor chooses when to open it. */
 .guide-dock { --guide-gap: 20px; }
-.guide-launch { border-radius: 8px; padding: 4px 13px 4px 5px; gap: 5px; }
+.guide-launch { border-radius: 6px; padding: 4px 13px 4px 5px; gap: 5px; color: var(--text); background: var(--ink); border-color: var(--menu-border); box-shadow: 0 4px 20px var(--menu-shadow); }
 .guide-bot { width: 38px; height: 38px; animation: none; }
 .guide-launch-text { font-size: 13px; }
-.guide-panel { border-radius: 10px; }
+.guide-panel { border-radius: 6px; border-color: var(--menu-border); box-shadow: 0 10px 40px var(--menu-shadow); }
+.guide-suggestions button, .guide-send { border-radius: 4px; }
+.guide-suggestions button { font-size: 13px; min-height: 38px; }
+.guide-head h2 { letter-spacing: -.01em; }
 .guide-head h2 { font-size: 18px; }
 :root[data-theme="daylight"] .guide-launch { color: var(--text); background: var(--ink); border-color: var(--rule); }
 @media(max-width:500px) { .guide-dock { --guide-gap: 12px; } .guide-launch { padding: 3px 11px 3px 4px; } }

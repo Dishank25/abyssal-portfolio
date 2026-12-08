@@ -5,7 +5,11 @@
   {% if project.diagram %}
     <img class="case-diagram" src="{% asset_url project.diagram %}" alt="" loading="lazy" width="640" height="330">
   {% endif %}
-  {% for paragraph in project.paragraphs %}<p>{{ paragraph }}</p>{% endfor %}
+  {% if project.sections %}
+    {% for section in project.sections %}<section class="case-section"><h2>{{ section.heading }}</h2>{% for paragraph in section.paragraphs %}<p>{{ paragraph }}</p>{% endfor %}</section>{% endfor %}
+  {% else %}
+    {% for paragraph in project.paragraphs %}<p>{{ paragraph }}</p>{% endfor %}
+  {% endif %}
   {% if project.demo == 'confidence' %}{% include 'portfolio/confidence.html' %}{% endif %}
   <p class="case-tags">{{ project.tags|join:", " }}</p>
   {% if project.links %}<div class="case-links">

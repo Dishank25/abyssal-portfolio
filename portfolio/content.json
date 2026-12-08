@@ -71,7 +71,27 @@
       "diagram": "assets/faq-routing.svg",
       "featured": true,
       "status": "Portfolio prototype",
-      "result": "Documented offline evaluation: 53/53 strict FAQ-key tests and 62/63 response-behavior tests passed."
+      "result": "Documented offline evaluation: 53/53 strict FAQ-key tests and 62/63 response-behavior tests passed.",
+      "sections": [
+        {
+          "heading": "Problem",
+          "paragraphs": [
+            "Customers can ask about the same policy in different words."
+          ]
+        },
+        {
+          "heading": "Routing approach",
+          "paragraphs": [
+            "I built a router that tries an exact FAQ match, a semantic match, and an alias lookup. When it finds a suitable FAQ, the language model can rephrase the approved answer."
+          ]
+        },
+        {
+          "heading": "Offline evaluation",
+          "paragraphs": [
+            "To check the router, I used a labeled offline test set. Each answerable example points to its expected FAQ identifier. The evaluation can catch a persuasive reply that came from the wrong policy. Other examples check whether the system declines a question outside its scope."
+          ]
+        }
+      ]
     },
     {
       "id": "supportpilot",
@@ -106,7 +126,21 @@
       "demo": "confidence",
       "featured": true,
       "status": "Portfolio prototype",
-      "result": "Weak matches take a fixed fallback path without calling the language model."
+      "result": "Weak matches take a fixed fallback path without calling the language model.",
+      "sections": [
+        {
+          "heading": "Request and retrieval",
+          "paragraphs": [
+            "A request enters through FastAPI. A rule-based agent labels the intent, and ChromaDB returns three candidate FAQs. The retrieval agent turns the closest result’s cosine distance into a score and checks it against a threshold."
+          ]
+        },
+        {
+          "heading": "Fallback behavior",
+          "paragraphs": [
+            "A strong match supplies context for the language model. A weak match takes a fixed fallback path and skips the generation call. Separating retrieval from response generation makes that decision easy to trace in the code."
+          ]
+        }
+      ]
     },
     {
       "id": "abyssal-portfolio",
@@ -132,7 +166,27 @@
       ],
       "featured": false,
       "status": "Portfolio application",
-      "result": "One structured content source powers the Django pages and their static edition."
+      "result": "One structured content source powers the Django pages and their static edition.",
+      "sections": [
+        {
+          "heading": "Content and routing",
+          "paragraphs": [
+            "Every project has its own Django route. The homepage lists the studies and opens them directly. A single structured content file supplies the project summaries and detail pages."
+          ]
+        },
+        {
+          "heading": "Static delivery",
+          "paragraphs": [
+            "A Django management command renders the same routes and gathers the artwork into a portable static site. The responsive interface keeps project evidence and career details prominent, with a restrained animated illustration and reduced-motion support."
+          ]
+        },
+        {
+          "heading": "Visitor tools",
+          "paragraphs": [
+            "The floating robot answers visitors’ questions by searching the published portfolio in their browser. It can follow a question about a project back to the case study. Visitors can also switch between Abyss and Daylight in the menu and keep their preferred theme when they open another project."
+          ]
+        }
+      ]
     },
     {
       "id": "veterinary-records",
@@ -151,7 +205,21 @@
       "links": [],
       "featured": true,
       "status": "Applied AI project",
-      "result": "Validated record types are exported to separate Excel sheets for review."
+      "result": "Validated record types are exported to separate Excel sheets for review.",
+      "sections": [
+        {
+          "heading": "Problem",
+          "paragraphs": [
+            "A veterinary document can hold a pet’s details, its treatment, and its next follow-up in the same file."
+          ]
+        },
+        {
+          "heading": "Implementation and review",
+          "paragraphs": [
+            "I built a service that extracts those records, validates the fields, and writes each record type to its own Excel sheet. The structure lets a reviewer inspect a follow-up without reading the whole PDF again."
+          ]
+        }
+      ]
     },
     {
       "id": "recommendations",
@@ -169,7 +237,21 @@
       "links": [],
       "featured": true,
       "status": "Applied ML project",
-      "result": "Developed on approximately 188K sales records; excludes products a customer has already purchased."
+      "result": "Developed on approximately 188K sales records; excludes products a customer has already purchased.",
+      "sections": [
+        {
+          "heading": "Retrieval approach",
+          "paragraphs": [
+            "I used cosine similarity to find customers with similar purchase histories, then collected products their peers had bought."
+          ]
+        },
+        {
+          "heading": "Ranking decision",
+          "paragraphs": [
+            "Ranking by quantity gave occasional bulk purchases too much influence. I switched the ranking signal to order frequency and excluded anything the customer had already purchased."
+          ]
+        }
+      ]
     },
     {
       "id": "breed-identification",
@@ -187,7 +269,21 @@
       "links": [],
       "featured": false,
       "status": "Computer vision prototype",
-      "result": "Low model-reported confidence returns an explicit unknown result."
+      "result": "Low model-reported confidence returns an explicit unknown result.",
+      "sections": [
+        {
+          "heading": "Prototype",
+          "paragraphs": [
+            "I prototyped a service that accepts a pet photo and asks GPT-4o Vision for a structured prediction."
+          ]
+        },
+        {
+          "heading": "Validation and uncertainty",
+          "paragraphs": [
+            "I checked the image input, validated the model’s JSON, and mapped low reported confidence to an unknown result. A caller can handle that outcome directly instead of treating every prediction as a definite breed."
+          ]
+        }
+      ]
     },
     {
       "id": "job-portal",
@@ -224,7 +320,21 @@
       },
       "featured": false,
       "status": "Shared Flutter app snapshot",
-      "result": "Student and recruiter flows connect to repositories, use cases, and BLoCs."
+      "result": "Student and recruiter flows connect to repositories, use cases, and BLoCs.",
+      "sections": [
+        {
+          "heading": "Student and recruiter flows",
+          "paragraphs": [
+            "A student can move from search to an opening and start an application. A separate recruiter flow collects the role, skills, and screening questions for a job or internship posting. Recruiters can also open a list of applicants to review."
+          ]
+        },
+        {
+          "heading": "Architecture and ownership",
+          "paragraphs": [
+            "This repository hosts a shared app snapshot originally committed by an109. Its dependency configuration connects the screens to repositories, use cases, and BLoCs. Listings and applications need access to the configured backend."
+          ]
+        }
+      ]
     },
     {
       "id": "job-discovery",
@@ -261,7 +371,21 @@
       },
       "featured": false,
       "status": "Related Flutter app snapshot",
-      "result": "A dedicated BLoC handles application submissions and exposes their result to the interface."
+      "result": "A dedicated BLoC handles application submissions and exposes their result to the interface.",
+      "sections": [
+        {
+          "heading": "Candidate workflow",
+          "paragraphs": [
+            "The candidate’s signup flow groups skills and subskills by domain. When looking for a role, the candidate can set location and work-experience filters, then open the job details."
+          ]
+        },
+        {
+          "heading": "Shared code and application state",
+          "paragraphs": [
+            "This snapshot shares code with the Student & Recruiter Job Portal. Its candidate flow exposes a useful state transition: the job details screen listens for the application result while a dedicated BLoC handles the submission event. Live listings and submissions depend on the configured backend."
+          ]
+        }
+      ]
     },
     {
       "id": "terminal-tic-tac-toe",
@@ -289,7 +413,21 @@
       ],
       "featured": false,
       "status": "Early Python exercise",
-      "result": "Validates available moves and detects wins and draws."
+      "result": "Validates available moves and detects wins and draws.",
+      "sections": [
+        {
+          "heading": "Interaction",
+          "paragraphs": [
+            "Squares are numbered from one to nine. The human plays X and chooses an available square. The computer plays O by choosing randomly from the spaces still open."
+          ]
+        },
+        {
+          "heading": "Game logic",
+          "paragraphs": [
+            "The game checks rows, columns, and diagonals to detect a win and recognizes a draw when the board fills. The board, opponent logic, and turn loop are small enough to follow in one Python file."
+          ]
+        }
+      ]
     }
   ],
   "skills": [

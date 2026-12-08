@@ -3,19 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#07151b">
+  <meta name="theme-color" content="#f7f9fa">
   <title>{% block title %}{{ site.name }} — {{ site.role }}{% endblock %}</title>
   <meta name="description" content="{% block description %}AI engineer in Noida building search, document extraction, and recommendation systems. Explore technical case studies, experience, and selected code.{% endblock %}">
   <link rel="icon" type="image/svg+xml" href="{% asset_url 'assets/manta-mark.svg' %}">
-  <script src="{% asset_url 'navigation.js' %}"></script>
-  <link rel="stylesheet" href="{% asset_url 'site.css' %}?v=professional-1">
+  <script src="{% asset_url 'navigation.js' %}?v=professional-2"></script>
+  <link rel="preload" href="{% asset_url 'fonts/IBMPlexSans-Regular.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{% asset_url 'site.css' %}?v=professional-2">
   {% block head %}{% endblock %}
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header{% block header_class %}{% endblock %}">
     <div class="header-inner">
-      <a class="observatory-mark" href="{% page_url 'home' %}#top" aria-label="Portfolio home">{% include 'portfolio/manta.html' %}<span class="header-label">Engineering portfolio</span></a>
+      <a class="observatory-mark" href="{% page_url 'home' %}#top" aria-label="Abyssal Observatory home">{% include 'portfolio/manta.html' %}<span class="header-label">Abyssal Observatory</span></a>
       <div class="site-menu">
         <button class="menu-toggle" type="button" popovertarget="site-menu-panel"
                 aria-label="Menu" aria-controls="site-menu-panel" aria-expanded="false">

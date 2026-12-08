@@ -6,6 +6,12 @@ Dishank Jain’s AI engineering portfolio, built with Python and Django. Open a 
 
 ![Underwater signal room looking out into the abyss](portfolio/static/portfolio/assets/signal-room.webp)
 
+## Design system
+
+The professional edition uses self-hosted IBM Plex Sans with a 16px body, a bounded reading width, consistent section headings, and aligned project cards. Daylight is the default for new visitors; the menu retains the Abyss theme and remembers an existing preference. Both My works and Experience use the same sticky heading layout on desktop. All nine case studies retain their original content and now expose named reading sections. Abby opens only on request.
+
+Design decisions and public reference portfolios are recorded in [design references](docs/design-references.md). Font source and license information are in [fonts](portfolio/static/portfolio/fonts/README.md).
+
 ## Run locally
 
 Use Python 3.10 or newer. From the repository directory, create a virtual environment and start the Django development server.
