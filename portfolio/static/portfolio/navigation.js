@@ -6,9 +6,9 @@
   const tint = document.querySelector('meta[name="theme-color"]');
 
   function applyTheme(value) {
-    const theme = value === 'abyss' ? 'abyss' : 'daylight';
+    const theme = value === 'daylight' ? 'daylight' : 'abyss';
     root.dataset.theme = theme;
-    if (tint) tint.content = theme === 'daylight' ? '#f7f9fa' : '#0c1b23';
+    if (tint) tint.content = theme === 'daylight' ? '#f8faf9' : '#101f25';
     for (const radio of document.querySelectorAll('.theme-picker input')) {
       radio.checked = radio.value === theme;
     }
@@ -18,7 +18,7 @@
   try {
     applyTheme(localStorage.getItem(key));
   } catch {
-    applyTheme('daylight');
+    applyTheme('abyss');
   }
   window.addEventListener('storage', event => {
     if (event.key === key || event.key === null) applyTheme(event.newValue);

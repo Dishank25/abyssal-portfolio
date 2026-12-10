@@ -8,7 +8,7 @@ Dishank Jain’s AI engineering portfolio, built with Python and Django. Open a 
 
 ## Design system
 
-The professional edition uses self-hosted IBM Plex Sans with a 16px body, a bounded reading width, consistent section headings, and aligned project cards. Daylight is the default for new visitors; the menu retains the Abyss theme and remembers an existing preference. Both My works and Experience use the same sticky heading layout on desktop. All nine case studies retain their original content and now expose named reading sections. Abby opens only on request.
+The professional edition uses self-hosted IBM Plex Sans with a 16–17px body, a bounded reading width, consistent section headings, and an editorial project list. Abyss is the default for new visitors; the menu also offers Daylight and remembers an existing preference. Both My works and Experience use the same sticky heading layout on desktop. The four featured AI projects show contribution and evidence beside their summaries, with five other projects below. All nine case studies retain their original detailed content and expose contribution, implementation, evidence, scope, and references. Abby opens only on request.
 
 Design decisions and public reference portfolios are recorded in [design references](docs/design-references.md). Font source and license information are in [fonts](portfolio/static/portfolio/fonts/README.md).
 

@@ -1,7 +1,11 @@
 {% load portfolio_urls %}
 <div class="project-detail">
   <p class="case-lead">{{ project.intro }}</p>
-  <dl class="case-summary"><div><dt>Project type</dt><dd>{{ project.status }}</dd></div><div><dt>Evidence and scope</dt><dd>{{ project.result }}</dd></div></dl>
+  <dl class="case-summary">
+    <div><dt>Project type</dt><dd>{{ project.status }}</dd></div>
+    {% if project.contribution %}<div><dt>{{ project.contribution_label }}</dt><dd>{{ project.contribution }}</dd></div>{% endif %}
+    <div><dt>Evidence and scope</dt><dd>{{ project.result }}</dd></div>
+  </dl>
   {% if project.diagram %}
     <img class="case-diagram" src="{% asset_url project.diagram %}" alt="" loading="lazy" width="640" height="330">
   {% endif %}
@@ -11,9 +15,20 @@
     {% for paragraph in project.paragraphs %}<p>{{ paragraph }}</p>{% endfor %}
   {% endif %}
   {% if project.demo == 'confidence' %}{% include 'portfolio/confidence.html' %}{% endif %}
+  {% if project.limitations %}
+    <section class="case-section case-limitations">
+      <h2>Scope and limitations</h2>
+      {% for paragraph in project.limitations %}<p>{{ paragraph }}</p>{% endfor %}
+    </section>
+  {% endif %}
   <p class="case-tags">{{ project.tags|join:", " }}</p>
-  {% if project.links %}<div class="case-links">
-    {% for link in project.links %}<a href="{{ link.url }}">{{ link.label }}</a>{% endfor %}
-    {% if project.related %}<a href="{% page_url 'study' project.related.id %}">{{ project.related.title }}</a>{% endif %}
-  </div>{% endif %}
+  {% if project.links or project.related %}
+    <section class="case-section case-sources">
+      <h2>Code and references</h2>
+      <div class="case-links">
+        {% for link in project.links %}<a href="{{ link.url }}">{{ link.label }}</a>{% endfor %}
+        {% if project.related %}<a href="{% page_url 'study' project.related.id %}">{{ project.related.title }}</a>{% endif %}
+      </div>
+    </section>
+  {% endif %}
 </div>

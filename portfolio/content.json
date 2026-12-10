@@ -91,6 +91,11 @@
             "To check the router, I used a labeled offline test set. Each answerable example points to its expected FAQ identifier. The evaluation can catch a persuasive reply that came from the wrong policy. Other examples check whether the system declines a question outside its scope."
           ]
         }
+      ],
+      "contribution_label": "My contribution",
+      "contribution": "FAQ routing across exact, semantic and alias matches, with labeled offline evaluation.",
+      "limitations": [
+        "Evaluation covers the labeled offline test set. Performance on new policies requires separate evaluation."
       ]
     },
     {
@@ -140,6 +145,12 @@
             "A strong match supplies context for the language model. A weak match takes a fixed fallback path and skips the generation call. Separating retrieval from response generation makes that decision easy to trace in the code."
           ]
         }
+      ],
+      "contribution_label": "My contribution",
+      "contribution": "FastAPI request handling, ChromaDB retrieval and explicit threshold-based fallback behavior.",
+      "limitations": [
+        "The similarity threshold decides when generation runs; it does not verify the generated answer.",
+        "The interactive example illustrates the decision locally in the browser, without calling the service."
       ]
     },
     {
@@ -186,6 +197,12 @@
             "The floating robot answers visitors’ questions by searching the published portfolio in their browser. It can follow a question about a project back to the case study. Visitors can also switch between Abyss and Daylight in the menu and keep their preferred theme when they open another project."
           ]
         }
+      ],
+      "contribution_label": "Implementation",
+      "contribution": "Django routes, a shared content model, static export and the portfolio interface.",
+      "limitations": [
+        "GitHub Pages serves the static export. Django runs separately for development and page generation.",
+        "Abby searches the published portfolio in the visitor’s browser; her answers are limited to that content."
       ]
     },
     {
@@ -219,6 +236,11 @@
             "I built a service that extracts those records, validates the fields, and writes each record type to its own Excel sheet. The structure lets a reviewer inspect a follow-up without reading the whole PDF again."
           ]
         }
+      ],
+      "contribution_label": "My contribution",
+      "contribution": "PDF record extraction, field validation and separate Excel exports for pet, treatment and follow-up data.",
+      "limitations": [
+        "The exported workbook supports review against the original PDF. Field validation checks the output structure; extraction accuracy is not benchmarked in this case study."
       ]
     },
     {
@@ -251,6 +273,11 @@
             "Ranking by quantity gave occasional bulk purchases too much influence. I switched the ranking signal to order frequency and excluded anything the customer had already purchased."
           ]
         }
+      ],
+      "contribution_label": "My contribution",
+      "contribution": "Customer-similarity retrieval, order-frequency ranking and exclusion of previously purchased products.",
+      "limitations": [
+        "Ranking depends on recorded purchase history. Approximately 188K records describes the development dataset; a production uplift experiment is not reported."
       ]
     },
     {
@@ -283,6 +310,11 @@
             "I checked the image input, validated the model’s JSON, and mapped low reported confidence to an unknown result. A caller can handle that outcome directly instead of treating every prediction as a definite breed."
           ]
         }
+      ],
+      "contribution_label": "My contribution",
+      "contribution": "A vision API prototype with image checks, JSON validation and an explicit unknown-result path.",
+      "limitations": [
+        "The service uses GPT-4o Vision and model-reported confidence for fallback. A calibrated breed-accuracy benchmark is not reported."
       ]
     },
     {
@@ -334,6 +366,11 @@
             "This repository hosts a shared app snapshot originally committed by an109. Its dependency configuration connects the screens to repositories, use cases, and BLoCs. Listings and applications need access to the configured backend."
           ]
         }
+      ],
+      "contribution_label": "Attribution",
+      "contribution": "Shared Flutter application snapshot, originally committed by an109. This study documents its flows and architecture.",
+      "limitations": [
+        "Live listings and applications require access to the configured backend."
       ]
     },
     {
@@ -385,6 +422,11 @@
             "This snapshot shares code with the Student & Recruiter Job Portal. Its candidate flow exposes a useful state transition: the job details screen listens for the application result while a dedicated BLoC handles the submission event. Live listings and submissions depend on the configured backend."
           ]
         }
+      ],
+      "contribution_label": "Attribution",
+      "contribution": "A related Flutter application snapshot sharing code with the Student & Recruiter Job Portal.",
+      "limitations": [
+        "The two Flutter case studies cover related snapshots of the same application. Listings and submissions require its configured backend."
       ]
     },
     {
@@ -427,6 +469,11 @@
             "The game checks rows, columns, and diagonals to detect a win and recognizes a draw when the board fills. The board, opponent logic, and turn loop are small enough to follow in one Python file."
           ]
         }
+      ],
+      "contribution_label": "Implementation",
+      "contribution": "Python board representation, a turn loop, move validation, and win/draw detection.",
+      "limitations": [
+        "The computer chooses randomly from available squares; no search-based game strategy is implemented."
       ]
     }
   ],

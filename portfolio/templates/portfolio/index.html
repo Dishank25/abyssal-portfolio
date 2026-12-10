@@ -2,7 +2,7 @@
 {% load portfolio_urls %}
 {% block head %}
   <link rel="preload" href="{% asset_url 'assets/observatory-breathing.svg' %}" as="image">
-  <script defer src="{% asset_url 'site.js' %}?v=professional-2"></script>
+  <script defer src="{% asset_url 'site.js' %}?v=editorial-3"></script>
 {% endblock %}
 {% block main %}
 <main id="main">
@@ -16,30 +16,29 @@
         <a class="action action-primary" href="#work">View my works</a>
         <a class="action" href="#contact">Get in touch</a>
       </div>
-      <p class="hero-specialties">Python <span>FastAPI</span> Django <span>Machine learning</span></p>
     </div>
     <figure class="hero-visual">
       <div class="hero-image"><img src="{% asset_url 'assets/observatory-breathing.svg' %}" data-fallback="{% asset_url 'assets/observatory.webp' %}" alt="Dishank’s illustrated character in the Abyssal Observatory." width="1920" height="711" fetchpriority="high"></div>
-      <figcaption><span>AI engineering portfolio</span><span>Search, data and applications</span></figcaption>
+      <figcaption>Abyssal Observatory</figcaption>
     </figure>
   </section>
   <section class="evidence shell" aria-label="Project evidence">
-    <a href="{% page_url 'study' 'pawsupport' %}"><strong>53/53</strong><span>Strict FAQ-key tests passed<small>Also 62/63 behavior tests · offline evaluation</small></span></a>
-    <a href="{% page_url 'study' 'recommendations' %}"><strong>~188K</strong><span>Sales records used<small>Purchase-history recommendation engine</small></span></a>
-    <a href="{% page_url 'study' 'abyssal-portfolio' %}"><strong>9</strong><span>Project case studies<small>Python, applied AI and mobile development</small></span></a>
+    <a href="{% page_url 'study' 'pawsupport' %}"><strong>53/53</strong><span>Strict FAQ-key tests<small>PawSupport · offline evaluation</small></span></a>
+    <a href="{% page_url 'study' 'pawsupport' %}"><strong>62/63</strong><span>Response-behavior tests<small>PawSupport · offline evaluation</small></span></a>
+    <a href="{% page_url 'study' 'recommendations' %}"><strong>~188K</strong><span>Sales records used<small>Recommendation development dataset</small></span></a>
   </section>
   <section id="work" class="work shell section section-grid" aria-labelledby="work-title">
-    <div class="section-head"><p class="eyebrow">Project portfolio</p><h2 id="work-title">My works</h2><p>Implementation, evaluation and engineering decisions across applied AI and software.</p></div>
+    <div class="section-head"><h2 id="work-title">My works</h2><p>Four AI projects in focus, with five more projects below.</p></div>
     <div class="work-content">
     <div class="featured-projects">
       {% for project in site.projects %}{% if project.featured %}
         <article class="project" id="{{ project.id }}">
           <a class="project-link" href="{% page_url 'study' project.id %}" aria-labelledby="project-title-{{ project.id }} project-action-{{ project.id }}">
             <p class="project-label">{{ project.category }}</p>
-            <h3 id="project-title-{{ project.id }}">{{ project.title }}</h3>
+            <div class="project-heading"><h3 id="project-title-{{ project.id }}">{{ project.title }}</h3><span class="project-action" id="project-action-{{ project.id }}">View project</span></div>
             <p class="project-intro">{{ project.intro }}</p>
-            <p class="project-result">{{ project.result }}</p>
-            <div class="project-bottom"><span class="project-stack">{{ project.tags|slice:':3'|join:' · ' }}</span><span class="project-action" id="project-action-{{ project.id }}">View project</span></div>
+            <dl class="project-evidence"><div><dt>{{ project.contribution_label|default:'My contribution' }}</dt><dd>{{ project.contribution }}</dd></div><div><dt>Evidence and scope</dt><dd>{{ project.result }}</dd></div></dl>
+            <div class="project-bottom"><span class="project-stack">{{ project.tags|slice:':3'|join:' · ' }}</span><span class="project-status">{{ project.status }}</span></div>
           </a>
         </article>
       {% endif %}{% endfor %}
@@ -49,7 +48,7 @@
       {% for project in site.projects %}{% if not project.featured %}
         <article class="project" id="{{ project.id }}">
           <a class="project-link" href="{% page_url 'study' project.id %}" aria-labelledby="project-title-{{ project.id }} project-action-{{ project.id }}">
-            <div><p class="project-label">{{ project.category }}</p><h3 id="project-title-{{ project.id }}">{{ project.title }}</h3><p class="project-intro">{{ project.intro }}</p></div>
+            <div><p class="project-label">{{ project.status }}</p><h3 id="project-title-{{ project.id }}">{{ project.title }}</h3><p class="project-intro">{{ project.intro }}</p></div>
             <span class="project-action" id="project-action-{{ project.id }}">View project</span>
           </a>
         </article>
@@ -58,16 +57,16 @@
     </div>
   </section>
   <section class="about section" id="about" aria-labelledby="about-title">
-    <div class="shell section-grid"><div class="section-head"><p class="eyebrow">Background</p><h2 id="about-title">About me</h2></div><div class="about-body">{% for paragraph in site.about.paragraphs %}<p>{{ paragraph }}</p>{% endfor %}</div></div>
+    <div class="shell section-grid"><div class="section-head"><h2 id="about-title">About me</h2></div><div class="about-body">{% for paragraph in site.about.paragraphs %}<p>{{ paragraph }}</p>{% endfor %}</div></div>
   </section>
   <section class="experience shell section section-grid" id="experience" aria-labelledby="experience-title">
-    <div class="section-head"><p class="eyebrow">Career</p><h2 id="experience-title">Experience</h2><p>From Python services and mobile interfaces to applied AI for business teams.</p></div>
+    <div class="section-head"><h2 id="experience-title">Experience</h2><p>Applied AI, Python services and mobile applications.</p></div>
     <div class="positions">
       {% for role in site.experience %}<article class="position"><div class="when">{{ role.dates }}</div><h3>{{ role.title }}</h3><div class="company">{{ role.company }}</div><p>{{ role.body }}</p></article>{% endfor %}
       <div class="education"><h3>Education</h3><ul>{% for item in site.education %}<li>{% if item.date %}<span>{{ item.date }}</span>{% endif %}<div>{{ item.title }}<small>{{ item.institution }}</small></div></li>{% endfor %}</ul></div>
     </div>
   </section>
-  <section class="skills section" id="skills" aria-labelledby="skills-title"><div class="shell section-grid"><div class="section-head"><p class="eyebrow">Technical skills</p><h2 id="skills-title">Tools I work with</h2></div><div class="skill-list">{% for skill in site.skills %}<article><h3>{{ skill.title }}</h3><p>{{ skill.tools|join:' · ' }}</p></article>{% endfor %}</div></div></section>
-  <section class="contact shell section" id="contact" aria-labelledby="contact-title"><div><p class="eyebrow">Contact</p><h2 id="contact-title">Let’s build something useful.</h2><p>For AI engineering, data science, and applied AI opportunities, connect with me on LinkedIn or explore my code.</p></div><div class="contact-links">{% for link in site.contact.links %}<a class="action{% if forloop.first %} action-primary{% endif %}" href="{{ link.url }}">{{ link.label }}</a>{% endfor %}</div></section>
+  <section class="skills section" id="skills" aria-labelledby="skills-title"><div class="shell section-grid"><div class="section-head"><h2 id="skills-title">Technical skills</h2></div><div class="skill-list">{% for skill in site.skills %}<article><h3>{{ skill.title }}</h3><p>{{ skill.tools|join:', ' }}</p></article>{% endfor %}</div></div></section>
+  <section class="contact shell section section-grid" id="contact" aria-labelledby="contact-title"><div class="section-head"><h2 id="contact-title">Get in touch</h2></div><div><p>For AI engineering, data science and applied AI opportunities, connect with me on LinkedIn or explore my code.</p><div class="contact-links">{% for link in site.contact.links %}<a class="action{% if forloop.first %} action-primary{% endif %}" href="{{ link.url }}">{{ link.label }}</a>{% endfor %}</div></div></section>
 </main>
 {% endblock %}

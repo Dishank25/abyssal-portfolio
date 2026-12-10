@@ -1,30 +1,30 @@
 # Portfolio design references
 
-Reviewed 8 December 2026 for the Abyssal Observatory portfolio website. These personal sites identify current or former Big Four roles; employment is self-reported and may be outdated. They are independent references, not employer-endorsed design standards. No employer branding, personal copy, or achievement claims are reused.
+Reviewed 10 December 2026 for Dishank Jain’s Abyssal Observatory. The primary references are experienced applied AI and ML practitioners’ own sites. Career claims are self-published; they are not employer design standards or endorsements. No biography, achievements, code, artwork or employer branding is copied.
 
-## Personal portfolios
+## Primary references
 
-| Reference | Affiliation stated on the site | Relevant observation |
+| Reference | Experience supporting selection | Pattern adapted for this portfolio |
 | --- | --- | --- |
-| [Rishi Sharma](https://rishi2628.github.io/Resume_Rishi/) | Deloitte USI | Immediate role statement, direct résumé/repository links, project implementation and outcomes. Source CSS uses a bounded reading column and a consistent type family. |
-| [Daniele Dan](https://danieled3.github.io/Data_Science_Portfolio/) | PwC | Project categories, brief repository-linked summaries, and quantified experience. |
-| [Cameron Milne](https://ccmilne.github.io/) | Previously KPMG | Clear technical identity, domain-specific project groups, concrete ownership, and implementation evidence. |
-| [Shivam Choudhary](https://shiv-choudhary.github.io/portfolio/) | EY; previously Deloitte USI | Grouped capabilities, dated experience, and domain/technology context. Source HTML and CSS use distinct heading/body type and a bounded layout. |
-| [Sagnik Jena](https://sagnikjena.github.io/) | PwC | Conventional navigation, concise project summaries, business context, and a direct CV link. |
+| [Eugene Yan](https://eugeneyan.com/) · [About](https://eugeneyan.com/about) | Former Principal Applied Scientist at Amazon; ML leadership at Alibaba/Lazada | Bounded reading width, compact introduction, clear text hierarchy and a continuous list of technical work. |
+| [Hamel Husain](https://hamel.dev/) · [Open-source work](https://hamel.dev/oss/opensource.html) | Former Staff ML Engineer at GitHub; author and contributor to applied ML tools | Explicit project description, personal role and supporting evidence. Creator and contributor roles remain distinct. |
+| [Chip Huyen](https://huyenchip.com/) | ML tooling at NVIDIA, Snorkel AI and Netflix | Readable biography, restrained image placement and direct links to substantial work. |
+| [Jason Liu](https://jxnl.co/) · [Résumé](https://jxnl.co/resume/) | Former Staff ML Engineer at Stitch Fix; creator of Instructor | A clear technical identity, a prominent flagship system and metrics tied to specific responsibilities. His résumé is older than his homepage; current-job wording is not used as a design premise. |
+| [Jeremy Jordan](https://www.jeremyjordan.me/ml-monitoring/) · [About](https://www.jeremyjordan.me/about/) | ML engineer working on information retrieval and agent memory | Implementation walkthroughs that expose architecture, code, evaluation and operational limits. |
 
-The review used publicly retrieved content and structure. Rishi's and Shivam's HTML/CSS and Cameron's theme configuration were also inspected. This is not a claim that all reference sites passed a rendered visual or accessibility audit.
+Eugene’s, Chip’s and Hamel’s pages were visually inspected in the connected browser. Jason’s and Jeremy’s content and structure were read from primary pages. Jason’s rendered page could not be inspected because navigation timed out. This review does not certify any reference site’s accessibility or responsive behavior.
 
-## Typography reference
+## Design decisions
 
-[IBM Carbon: Typography overview](https://www.carbondesignsystem.com/building-blocks/foundations/typography/overview) and [type sets](https://www.carbondesignsystem.com/building-blocks/foundations/typography/type-sets) provide an explicit hierarchy of size, weight, and line-height tokens. Carbon distinguishes compact product typography from expressive web typography; its web body style uses 16px type with 24px line height. These are supporting design references, not a requirement to copy IBM's brand or full component system.
+- Keep the dark teal Abyss identity as the default; preserve explicitly saved Daylight choices.
+- Use one self-hosted type family, readable 16–17px body text and restrained headings. Keep the introduction short and the illustration secondary.
+- Present four primary AI projects as an editorial list. Each shows purpose, contribution, evidence/scope, implementation tools and a direct case-study link.
+- Keep all five other projects available with honest project-type and shared-code attribution.
+- Give My works and Experience the same heading column and sticky desktop behavior. Use one column on small screens.
+- In every case study, distinguish contribution, implementation, evidence, limitations and source links. Keep original detailed paragraphs and verified numerical claims.
+- The 53/53 and 62/63 results describe offline test sets; approximately 188K describes a development dataset. Do not present these as production accuracy or business uplift.
+- Keep hamburger navigation, both themes, direct mobile routes, keyboard support and Abby on demand. Avoid decorative arrows and automatic fly-throughs.
 
-## Decisions for this portfolio
+[IBM Carbon typography](https://www.carbondesignsystem.com/building-blocks/foundations/typography/overview) remains a supporting reference for consistent hierarchy, not a requirement to reproduce IBM’s brand. The actual font assets are official IBM Plex Sans, with their license and provenance in the fonts directory.
 
-- Use a consistent, readable type scale, bounded content width, predictable alignment, and clear spacing between sections.
-- Make role, work, experience, and contact information easy to scan; use restrained Abyssal imagery as supporting identity.
-- Organize project details into small named sections such as problem, implementation, evaluation, or engineering decisions, according to the evidence available.
-- Preserve all nine projects and their existing metrics, source links, prototype limitations, and shared-code attribution. Offline test scores remain explicitly identified as offline results.
-- Keep controls plainly labeled and Abby available on demand. Avoid automatic fly-throughs, decorative arrows, competing display styles, and oversized text throughout the page.
-- Retain the site's own theme and personality. Do not reproduce another portfolio's copy, skills, metrics, employer logos, or outdated dates.
-
-The exact type sizes, layout, and project hierarchy are design choices for Dishank's content, not claims about a universal Big Four portfolio format.
+Earlier Big Four-associated portfolio references informed the first draft. The experienced AI engineering references above now guide the design.
