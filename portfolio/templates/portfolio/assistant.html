@@ -1,14 +1,14 @@
 {% load portfolio_urls %}
-<link rel="stylesheet" href="{% asset_url 'assistant.css' %}?v=abby-4">
-<div class="guide-dock" data-guide data-state="docked" data-home="{% page_url 'home' %}" data-project="{{ project.id|default:'' }}" hidden>
-  <button type="button" class="guide-launch" aria-haspopup="dialog" aria-controls="guide-panel" aria-expanded="false" aria-label="Chat with Abby, Dishank’s robo assistant">
+<link rel="stylesheet" href="{% asset_url 'assistant.css' %}?v=editorial-3">
+<div class="guide-dock" data-guide data-state="docked" data-auto-flight="false" data-home="{% page_url 'home' %}" data-project="{{ project.id|default:'' }}" hidden>
+  <button type="button" class="guide-launch" aria-haspopup="dialog" aria-controls="guide-panel" aria-expanded="false" aria-label="Chat with Abby, Dishank’s portfolio assistant">
     <img class="guide-bot" src="{% asset_url 'assets/observatory-guide.webp' %}" alt="" width="58" height="58">
     <span class="guide-launch-text" aria-hidden="true">Ask Abby</span>
   </button>
   <section class="guide-panel" id="guide-panel" role="dialog" aria-labelledby="guide-title" hidden>
     <header class="guide-head">
       <img class="guide-emblem" src="{% asset_url 'assets/observatory-guide.webp' %}" alt="" width="48" height="48">
-      <div><h2 id="guide-title">Abby</h2><p>Dishank’s robo assistant</p></div>
+      <div><h2 id="guide-title">Abby</h2><p>Dishank’s portfolio assistant</p></div>
       <button class="guide-close" type="button" aria-label="Close chat with Abby"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
     </header>
     <div class="guide-scroll" tabindex="0" role="region" aria-label="Conversation">
@@ -27,5 +27,5 @@
   </section>
 </div>
 {% if not project %}{{ site|json_script:"guide-data" }}{% endif %}
-<script defer src="{% asset_url 'concierge-engine.js' %}?v=abby-4"></script>
-<script defer src="{% asset_url 'chat-ui.js' %}?v=abby-4"></script>
+<script defer src="{% asset_url 'concierge-engine.js' %}?v=professional-1"></script>
+<script defer src="{% asset_url 'chat-ui.js' %}?v=professional-1"></script>
