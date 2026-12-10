@@ -194,7 +194,7 @@ html[data-theme="daylight"] .guide-launch {
   .guide-launch { padding: 0; border-radius: 50%; }
   .guide-bot { width: 56px; height: 56px; }
   .guide-launch-text { display: none; }
-  .guide-panel { border-radius: 16px; width: min(382px, calc(100vw - 24px - env(safe-area-inset-left) - env(safe-area-inset-right))); }
+  .guide-panel { border-radius: 16px; width: min(382px, calc(100vw - 40px - env(safe-area-inset-left) - env(safe-area-inset-right))); }
   .guide-head { padding-block: 8px; }
   .guide-close { width: 44px; height: 44px; }
   .guide-send { height: 44px; }
