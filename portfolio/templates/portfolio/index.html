@@ -1,99 +1,55 @@
 {% extends 'portfolio/base.html' %}
 {% load portfolio_urls %}
-{% block head %}
-  <link rel="preload" href="{% asset_url 'assets/observatory-breathing.svg' %}" as="image">
-  <script defer src="{% asset_url 'site.js' %}?v=section-5"></script>
-{% endblock %}
+{% block head %}<script defer src="{% asset_url 'site.js' %}?v=portfolio-4"></script>{% endblock %}
 {% block main %}
-<main id="main">
-  <section id="top" class="descent" aria-labelledby="hero-title">
-    <div class="hero">
-      <div class="hero-art" aria-hidden="true">
-        <img src="{% asset_url 'assets/observatory-breathing.svg' %}" data-fallback="{% asset_url 'assets/observatory.webp' %}" alt="" width="1920" height="711" fetchpriority="high">
-      </div>
-      <div class="hero-shade" aria-hidden="true"></div>
-      <div class="sunshaft" aria-hidden="true"></div>
-      <div class="particles" aria-hidden="true"></div>
-      <div class="hero-inner shell">
-        <div class="hero-copy">
-          <p class="hero-role">{{ site.role }} in {{ site.location }}</p>
-          <h1 id="hero-title">Dishank <em>Jain.</em></h1>
-          <p class="hero-intro">{{ site.hero.lead }}</p>
-          <a class="action" href="#work">Explore my work</a>
-        </div>
-      </div>
-      <div class="depth-shade" aria-hidden="true"></div>
+<main id="main" class="portfolio-layout shell">
+  <aside class="identity-column" id="top" aria-labelledby="hero-title">
+    <div class="identity-inner">
+      <p class="eyebrow"><span class="identity-dot" aria-hidden="true"></span>{{ site.role }} · {{ site.location }}</p>
+      <h1 id="hero-title">{{ site.name }}</h1>
+      <p class="hero-lead">{{ site.hero.lead }}</p>
+      <p class="hero-summary">{{ site.hero.summary }}</p>
+      <div class="identity-links">{% for link in site.contact.links %}<a href="{{ link.url }}">{{ link.label }}</a>{% endfor %}</div>
+      <figure class="hero-visual"><picture><source media="(prefers-reduced-motion: reduce)" srcset="{% asset_url 'assets/observatory.webp' %}"><img src="{% asset_url 'assets/observatory-breathing.svg' %}" data-fallback="{% asset_url 'assets/observatory.webp' %}" alt="Dishank’s illustrated character in the Abyssal Observatory." width="1920" height="711"></picture><figcaption>Abyssal Observatory</figcaption></figure>
+      <nav class="section-nav" aria-label="On this page"><a href="#work"><span>01</span>My works</a><a href="#experience"><span>02</span>Experience</a><a href="#about"><span>03</span>About & skills</a><a href="#contact"><span>04</span>Get in touch</a></nav>
+      <p class="identity-note">Applied AI, with a clear path from input to outcome.</p>
     </div>
-  </section>
-  <div id="work" class="work-area">
-    <section class="work shell" aria-labelledby="work-title">
-      <div class="work-intro">
-        <h2 id="work-title">My <em>works.</em></h2>
-        <p>Explore my work in applied AI, Python, and mobile development. Each project explains the problem, the implementation, and the decisions behind it.</p>
-        <figure class="room">
-          <img src="{% asset_url 'assets/signal-room.webp' %}" width="1640" height="618" loading="lazy" alt="An illustrated deep-sea signal room overlooking a trail of underwater lamps.">
-        </figure>
+  </aside>
+  <div class="portfolio-content">
+    <section class="work section" id="work" aria-labelledby="work-title">
+      <div class="section-heading"><div><p class="section-kicker">01 / Projects</p><h2 id="work-title">My works</h2></div><span class="section-count">09 projects</span></div>
+      <p class="section-intro">Search, structured documents, and recommendations. The decisions behind the systems I build.</p>
+      <div class="featured-projects">
+      {% for project in site.projects %}{% if project.featured %}
+        <article class="project featured-project" id="{{ project.id }}">
+          <a class="project-link" href="{% page_url 'study' project.id %}" aria-labelledby="project-title-{{ project.id }} project-action-{{ project.id }}">
+            <div class="project-heading"><div><p class="project-label">{{ project.category }}</p><h3 id="project-title-{{ project.id }}">{{ project.title }}</h3></div><span class="project-action" id="project-action-{{ project.id }}">View project</span></div>
+            <p class="project-intro">{{ project.intro }}</p>
+            <div class="project-detail-grid{% if not project.diagram %} text-only{% endif %}">
+              {% if project.diagram %}<figure class="project-preview"><img src="{% asset_url project.diagram %}" alt="{% if project.id == 'pawsupport' %}FAQ routing through exact, semantic, and alias matches.{% else %}Retrieval decision between an answer and a fixed fallback.{% endif %}" loading="lazy" width="640" height="330"><figcaption>System overview</figcaption></figure>{% endif %}
+              <dl class="project-evidence"><div><dt>{{ project.contribution_label|default:'My contribution' }}</dt><dd>{{ project.contribution }}</dd></div><div><dt>Evidence & scope</dt><dd>{{ project.result }}</dd></div></dl>
+            </div>
+            <div class="project-bottom"><div class="project-tags">{% for tag in project.tags|slice:':3' %}<span>{{ tag }}</span>{% endfor %}</div><span class="project-status">{{ project.status }}</span></div>
+          </a>
+        </article>
+      {% endif %}{% endfor %}
       </div>
-      <div class="projects">
-        {% for project in site.projects %}
-          <article class="project" id="{{ project.id }}">
-            <a class="project-link" href="{% page_url 'study' project.id %}" aria-labelledby="project-title-{{ project.id }} project-action-{{ project.id }}">
-              <p class="project-label">{{ project.category }}</p>
-              <h3 class="project-title" id="project-title-{{ project.id }}">{{ project.title }}</h3>
-              <p class="project-intro">{{ project.intro }}</p>
-              <span class="project-action" id="project-action-{{ project.id }}">View project</span>
-            </a>
-          </article>
-        {% endfor %}
+      <div class="archive-heading"><h3>Also built & explored</h3><span>05 more</span></div>
+      <div class="project-archive">
+      {% for project in site.projects %}{% if not project.featured %}
+        <article class="project" id="{{ project.id }}"><a class="project-link" href="{% page_url 'study' project.id %}" aria-labelledby="project-title-{{ project.id }} project-action-{{ project.id }}"><div><p class="project-label">{{ project.status }}</p><h3 id="project-title-{{ project.id }}">{{ project.title }}</h3><p class="project-intro">{{ project.intro }}</p></div><span class="project-action" id="project-action-{{ project.id }}">View project</span></a></article>
+      {% endif %}{% endfor %}
       </div>
     </section>
+    <section class="experience section" id="experience" aria-labelledby="experience-title">
+      <div class="section-heading"><div><p class="section-kicker">02 / Background</p><h2 id="experience-title">Experience</h2></div></div>
+      <div class="positions">{% for role in site.experience %}<article class="position"><p class="when">{{ role.dates }}</p><h3>{{ role.title }}</h3><p class="company">{{ role.company }}</p><p class="position-body">{{ role.body }}</p></article>{% endfor %}</div>
+      <div class="education"><h3>Education</h3><ul>{% for item in site.education %}<li><span>{{ item.date|default:'Exchange' }}</span><div>{{ item.title }}<small>{{ item.institution }}</small></div></li>{% endfor %}</ul></div>
+    </section>
+    <section class="about section" id="about" aria-labelledby="about-title"><div class="section-heading"><div><p class="section-kicker">03 / Perspective</p><h2 id="about-title">About me</h2></div></div><div class="about-body">{% for paragraph in site.about.paragraphs %}<p>{{ paragraph }}</p>{% endfor %}</div>
+      <div class="skills" id="skills"><h3>Technical toolkit</h3><div class="skill-list">{% for skill in site.skills %}<article><h4>{{ skill.title }}</h4><p>{% if skill.tools %}{{ skill.tools|join:', ' }}{% else %}{{ skill.body }}{% endif %}</p></article>{% endfor %}</div></div>
+    </section>
+    <section class="contact section" id="contact" aria-labelledby="contact-title"><div class="section-heading"><div><p class="section-kicker">04 / Contact</p><h2 id="contact-title">Get in touch</h2></div></div><p>{{ site.contact.body }}</p><div class="contact-links">{% for link in site.contact.links %}<a href="{{ link.url }}">{{ link.label }}</a>{% endfor %}</div></section>
   </div>
-  <section class="about band" id="about" aria-labelledby="about-title">
-    <div class="shell about-grid">
-      <div><h2 id="about-title">From screens <em>to search.</em></h2></div>
-      <div class="about-body">
-        {% for paragraph in site.about.paragraphs %}<p>{{ paragraph }}</p>{% endfor %}
-      </div>
-    </div>
-  </section>
-  <section class="experience shell band" id="experience" aria-labelledby="experience-title">
-    <div class="section-head">
-      <h2 id="experience-title"><em>Experience.</em></h2>
-    </div>
-    <div class="positions">
-      {% for role in site.experience %}
-        <article class="position">
-          <div class="when">{{ role.dates }}</div>
-          <div><h3>{{ role.title }}</h3><div class="company">{{ role.company }}</div><p>{{ role.body }}</p></div>
-        </article>
-      {% endfor %}
-      <div class="education">
-        <h3>Education</h3>
-        <ul>
-          {% for item in site.education %}
-            <li>{% if item.date %}<span>{{ item.date }}</span>{% endif %}<div>{{ item.title }}<small>{{ item.institution }}</small></div></li>
-          {% endfor %}
-        </ul>
-      </div>
-    </div>
-  </section>
-  <section class="skills band" id="skills" aria-labelledby="skills-title">
-    <div class="shell skills-grid">
-      <div><h2 id="skills-title">My <em>toolkit.</em></h2></div>
-      <div class="skill-list">
-        {% for skill in site.skills %}<article><h3>{{ skill.title }}</h3><p>{{ skill.body }}</p></article>{% endfor %}
-      </div>
-    </div>
-  </section>
-  <section class="contact" id="contact" aria-labelledby="contact-title">
-    <div class="contact-cover" aria-hidden="true"></div>
-    <div class="shell contact-inner">
-      <h2 id="contact-title">Get in <em>touch.</em></h2>
-      <p>{{ site.contact.body }}</p>
-      <div class="contact-links">
-        {% for link in site.contact.links %}<a href="{{ link.url }}">{{ link.label }}</a>{% endfor %}
-      </div>
-    </div>
-  </section>
 </main>
 {% endblock %}

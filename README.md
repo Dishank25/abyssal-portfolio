@@ -6,6 +6,12 @@ Dishank Jain’s AI engineering portfolio, built with Python and Django. Open a 
 
 ![Underwater signal room looking out into the abyss](portfolio/static/portfolio/assets/signal-room.webp)
 
+## Design system
+
+The portfolio uses a compact identity column and a continuous work column. Four AI projects lead, followed by the complete nine-project inventory, experience, education, skills and contact. The dark Abyss and light Daylight themes share the same self-hosted IBM Plex Sans hierarchy. Each project opens a dedicated study with contribution, implementation, evidence, scope and links. Abby is closed on arrival and opens only when selected.
+
+The illustration is secondary to the engineering work. The layout adapts to a single column on small screens and respects reduced-motion preferences. See [live portfolio references](docs/design-references.md).
+
 ## Run locally
 
 Use Python 3.10 or newer. From the repository directory, create a virtual environment and start the Django development server.
@@ -23,8 +29,8 @@ On Windows PowerShell, activate the environment with `.\.venv\Scripts\Activate.p
 
 - [Career and project content](portfolio/content.json) supplies the home page and each project page. The [education list](portfolio/static/portfolio/education.json) supplies the degree and exchange entry for both the site and Abby. To add a project, give its entry a unique URL slug in the `id` field, then edit its title, description, paragraphs, tags and source links.
 - [Django views](portfolio/views.py) serve the homepage at `/` and case studies at `/projects/<slug>/`. Each project row opens its own study in one tap, and old project bookmarks continue to work.
-- [Static assets](portfolio/static/portfolio/) handle the character animation, scroll depth, mobile composition, and the keyboard-operated confidence slider. The illustrated character breathes automatically. The interface reduces background effects for visitors who request reduced motion.
-- Abby flies in on arrival and repeats her 10.2-second flight on refresh. She crosses to the centre, banks out to the edge, circles once, and returns to greet the visitor. Visitors who use reduced motion see her greeting immediately. Selecting her opens the chat. Dismissing the greeting docks her in the corner, where visitors can reopen it. She uses the published [profile and project descriptions](portfolio/content.json) to answer in the browser and link to supporting pages. On a case study she loads the index from the homepage when the visitor first asks a question. Visitor questions stay on the device.
+- [Static assets](portfolio/static/portfolio/) handle the restrained character animation, responsive layout, and keyboard-operated retrieval threshold slider. The illustrated character breathes automatically. The interface reduces background effects for visitors who request reduced motion.
+- Abby stays in the corner and opens when the visitor selects her. She answers from the published profile and project descriptions and links to supporting pages. On a case study she loads the index from the homepage when the visitor first asks a question. Visitor questions stay on the device. The optional flight remains available in the script through `data-auto-flight`, but is disabled in the professional edition.
 - [The export command](portfolio/management/commands/export_site.py) renders the same Django views into HTML and copies their assets. GitHub Pages serves this static edition. Relative links work under both a domain root and a repository path.
 
 ## Verify and export

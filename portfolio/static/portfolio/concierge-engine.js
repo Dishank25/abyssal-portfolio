@@ -49,6 +49,9 @@
   };
   const unknownTopics = /\b(salary|salaries|compensation|ctc|age|birthday|birthdate|born|married|spouse|parents|girlfriend|boyfriend|religion|caste|hobbies|hobby|favorite|favourite|nationality|citizenship|visa|medical|politics|residential|residence|street|address|phone|mobile number|whatsapp|password|secret|private|confidential|email|e mail|rate per hour|hourly rate|pricing|budget|availability|available to|available for|open to|currently hiring|work remotely|remote work|relocate|start date|notice period|book a|schedule a|arrange a|willing to|willingness|date of birth|how old|marital|how much would|how much will|remote or onsite)\b/;
   const metricQuestion = /\b(accuracy|precision|recall|f1|latency|revenue|roi|number of users|how many users|benchmark score|success rate|conversion rate|percentage|percent|metric|metrics|kpi|performance numbers|how fast|how many customers|how many clients|how much time|time saved)\b/;
+  const resultQuestion = /\b(results?|metrics?|kpis?|performance numbers|evaluation results?|test results?|tests? passed|pass rate|how many tests?|how many test cases|benchmark score)\b/;
+  const datasetQuestion = /\b(dataset|data set|data size|how many (?:sales )?(?:records|rows|transactions)|number of (?:sales )?(?:records|rows|transactions)|records processed|rows processed)\b/;
+  const unpublishedMetric = /\b(production accuracy|live accuracy|real world accuracy|precision|recall|f1|latency|revenue|roi|number of users|how many users|conversion rate|how fast|how many customers|how many clients|how much time|time saved|time savings|revenue lift|sales lift|business impact)\b/;
   const compare = /\b(compare|versus|vs|difference|different|differ|contrast|better|both)\b/;
   const toolsIntent = /\b(tech|technologies|technology|stack|frameworks?|libraries|languages?|tools|built with|implement(?:ed)? (?:with|in))\b/;
   const source = /\b(repo|repository|repositories|source|code|github|implementation|test cases|demo link)\b/;
@@ -110,9 +113,25 @@
     function projectAnswer(p, q) {
       focus = [p.id]; lastTopic = "project";
       const refs = [caseLink(p)];
-      if (metricQuestion.test(q)) {
+      // Keep evaluation counts and dataset scale distinct from production impact.
+      // Only quote evidence actually present in this version's published content.
+      const asksResults = resultQuestion.test(q);
+      const asksDataset = datasetQuestion.test(q);
+      if (metricQuestion.test(q) || asksResults || asksDataset || unpublishedMetric.test(q)) {
+        if (!unpublishedMetric.test(q) && p.result) {
+          if (p.id === "pawsupport" && !asksDataset &&
+              (asksResults || /\b(accuracy|success rate|percentage|percent)\b/.test(q))) {
+            return answer(p.result + " These are separate offline test suites, not a production accuracy estimate.",
+              [...refs, ...p.links.filter(link => /evaluation|test cases/.test(link.label.toLowerCase()))],
+              ["How does it work?", "Show me the test cases"]);
+          }
+          if (asksResults && !asksDataset && !metricQuestion.test(q)) {
+            return answer("Published scope: " + p.result + " The case study does not report a measured performance result.",
+              refs, ["How does it work?", "What tools does it use?"]);
+          }
+        }
         return answer("The " + p.title + " case study doesn’t publish a measured result for that metric. " +
-          (p.id === "pawsupport" ? "It does describe how the router is tested against expected FAQ identifiers." : p.intro),
+          (p.id === "pawsupport" ? "Its documented offline test counts do not establish production accuracy, business impact, or other unreported metrics." : p.intro),
           refs, ["How does it work?", "What tools does it use?"]);
       }
       if (source.test(q)) {
@@ -178,7 +197,7 @@
       if (!q) return answer("Ask me about Dishank’s projects, tools, education or experience.");
       const guideQuestion = /\b(who built you|how do you (?:answer|work)|are you an ai|are you real|are you dishank|what can you do|who are you|what(?:s| is) your name|your name|what are you called|who (?:is|s) abby|whos abby|what does abby do|what is abby|this robot|this chatbot|this guide|observatory guide|send my question|store my questions|save my messages|questions leave|powered by (?:openai|a language model))\b/;
       if (guideQuestion.test(q)) {
-        return answer("I’m Abby, Dishank’s robo assistant. I’m here to help you explore his portfolio. I match your question to published projects, skills and career notes in this browser, and include source links. Your messages stay in the page. For a personal reply, reach Dishank on LinkedIn.", [section("about"), ...contact().slice(0,1)]);
+        return answer("I’m Abby, Dishank’s portfolio assistant. I’m here to help you explore his portfolio. I match your question to published projects, skills and career notes in this browser, and include source links. Your messages stay in the page. For a personal reply, reach Dishank on LinkedIn.", [section("about"), ...contact().slice(0,1)]);
       }
       const commitment = /\b(job offer|offer letter|my terms|our terms|accept (?:an?|our|my|the) (?:offer|contract|position)|agree to|sign (?:an?|our|my|the) contract|can (?:he|dishank) start)\b/.test(q);
       if (unknownTopics.test(q) || commitment) return unavailable();
@@ -258,14 +277,14 @@
       }
       if (namedRole || (roleWords.test(q) && !listIntent && (!tech.length || /\b(job|role|career|employment|timeline|employer|worked at)\b/.test(q))) || /\b(where (?:does (?:he|dishank)|do you) work|what (?:did he|did you) work on first|where.*intern)\b/.test(q)) return roleAnswer(q,namedRole);
       const followedProject = focus.length===1 && byId.get(focus[0]);
-      const technicalFollowUp = toolsIntent.test(q) || source.test(q) || metricQuestion.test(q) || /\b(work|works|test|evaluate|evaluated|compare|implemented|implementation|input|output|do|does|use|uses|architecture|handle|model|data|technical|flow|demo|learn|training|design|built|train|validate|deploy|algorithm|fail|confidence|threshold)\b/.test(q);
+      const technicalFollowUp = toolsIntent.test(q) || source.test(q) || metricQuestion.test(q) || resultQuestion.test(q) || datasetQuestion.test(q) || unpublishedMetric.test(q) || /\b(work|works|test|evaluate|evaluated|compare|implemented|implementation|input|output|do|does|use|uses|architecture|handle|model|data|technical|flow|demo|learn|training|design|built|train|validate|deploy|algorithm|fail|confidence|threshold)\b/.test(q);
       if (followedProject && ((technicalFollowUp && focusWords.test(q)) || /^(how does it|what tools|which tools|tell me more|go deeper|source code|show me the source|how did (?:you|he) (?:test|build|evaluate))/.test(q)) && !/\b(all projects|his skills|your skills|this person|you as a person)\b/.test(q)) return projectAnswer(followedProject,q);
       if (skillWords.test(q) || toolsIntent.test(q) || /\b(knows?|familiar with|work(?:ed)? with|experience with)\b/.test(q) && tech.length) return skillsAnswer(q);
       if (bioIntent.test(q)) {
         lastTopic="about";focus=[];
         return answer(site.name+" is an AI engineer based in "+site.location+". "+roleQuote(site.hero.lead)+" His work covers semantic search, document extraction, recommendations, and computer vision.",[section("about"),section("work")],["What has he built?", "What is his current role?"]);
       }
-      if (/\b(hi|hello|hey|help|start)\b/.test(q) && q.split(" ").length<6) return answer("Hi, I’m Abby, Dishank’s robo assistant. Ask about his engineering work, career, skills or a particular project.",[section("about")],["What has he built?", "Which tools does he use?"]);
+      if (/\b(hi|hello|hey|help|start)\b/.test(q) && q.split(" ").length<6) return answer("Hi, I’m Abby, Dishank’s portfolio assistant. Ask about his engineering work, career, skills or a particular project.",[section("about")],["What has he built?", "Which tools does he use?"]);
       if (/\b(github|repos|repositories|source code)\b/.test(q) && ranked[0].matched<=1) return answer("Dishank publishes his code on GitHub. Individual case studies link to the repositories where source is available.",[contact().find(l=>l.label==="GitHub"),section("work")]);
       if (/\b(what (?:has|have) (?:he|you|dishank) (?:built|made)|his projects|your projects|featured work|portfolio projects|selected work|my works|his works|your works)\b/.test(q)) return projectList(projects, "These are the projects in Dishank’s portfolio.");
       if (tech.length && technicalProjects.length) return projectList(technicalProjects,"These case studies use "+tech.join(" and ")+".");

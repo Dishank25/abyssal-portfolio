@@ -8,7 +8,7 @@
   function applyTheme(value) {
     const theme = value === 'daylight' ? 'daylight' : 'abyss';
     root.dataset.theme = theme;
-    tint.content = theme === 'daylight' ? '#ecf5f0' : '#07151b';
+    if (tint) tint.content = theme === 'daylight' ? '#f7f8f5' : '#0d1c23';
     for (const radio of document.querySelectorAll('.theme-picker input')) {
       radio.checked = radio.value === theme;
     }

@@ -2,15 +2,10 @@
 {% load portfolio_urls %}
 {% block title %}{{ project.title }} — {{ site.name }}{% endblock %}
 {% block description %}{{ project.intro }}{% endblock %}
-{% block header_class %} scrolled{% endblock %}
 {% block head %}{% if project.demo == 'confidence' %}<script defer src="{% asset_url 'confidence.js' %}"></script>{% endif %}{% endblock %}
 {% block main %}
-<main id="main" class="study-page">
-  <section class="shell" id="top" aria-labelledby="study-title">
-    <a class="study-back" href="{% page_url 'home' %}#work">Back to my works</a>
-    <span class="chapter">{{ project.category }}</span>
-    <h1 id="study-title">{{ project.title }}</h1>
-    {% include 'portfolio/project_body.html' %}
-  </section>
+<main id="main" class="study-page shell">
+  <aside class="study-sidebar"><a class="study-back" href="{% page_url 'home' %}#work">Back to my works</a><p class="section-kicker">Project study</p><p class="study-author">{{ site.name }}<span>{{ site.role }}</span></p><p class="study-meta">{{ project.category }}</p><div class="study-tools">{% for tag in project.tags %}<span>{{ tag }}</span>{% endfor %}</div>{% if project.links %}<a class="study-code" href="{{ project.links.0.url }}">{{ project.links.0.label }}</a>{% endif %}</aside>
+  <article class="study-content" id="top" aria-labelledby="study-title"><p class="eyebrow">{{ project.status }}</p><h1 id="study-title">{{ project.title }}</h1>{% include 'portfolio/project_body.html' %}<div class="study-ending"><a href="{% page_url 'home' %}#work">Explore all projects</a><span>{{ site.name }} · {{ site.role }}</span></div></article>
 </main>
 {% endblock %}

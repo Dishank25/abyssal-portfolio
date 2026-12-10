@@ -1,54 +1,40 @@
 {% load portfolio_urls %}<!doctype html>
-<html lang="en">
+<html lang="en" data-theme="abyss">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#07151b">
+  <meta name="theme-color" content="#0d1c23">
   <title>{% block title %}{{ site.name }} — {{ site.role }}{% endblock %}</title>
-  <meta name="description" content="{% block description %}AI engineer in Noida building search, document extraction, and recommendation systems. Explore technical case studies, experience, and selected code.{% endblock %}">
+  <meta name="description" content="{% block description %}AI engineer in Noida building search, document extraction, and recommendation systems. Explore project case studies, experience, and code.{% endblock %}">
   <link rel="icon" type="image/svg+xml" href="{% asset_url 'assets/manta-mark.svg' %}">
-  <script src="{% asset_url 'navigation.js' %}"></script>
-  <link rel="stylesheet" href="{% asset_url 'site.css' %}?v=section-5">
+  <script src="{% asset_url 'navigation.js' %}?v=portfolio-4"></script>
+  <link rel="preload" href="{% asset_url 'fonts/IBMPlexSans-Regular.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{% asset_url 'site.css' %}?v=portfolio-4">
   {% block head %}{% endblock %}
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header{% block header_class %}{% endblock %}">
     <div class="header-inner">
-      <span class="observatory-mark" aria-hidden="true">{% include 'portfolio/manta.html' %}</span>
+      <a class="observatory-mark" href="{% page_url 'home' %}#top" aria-label="Abyssal Observatory home">{% include 'portfolio/manta.html' %}<span>Abyssal Observatory</span></a>
+      <nav class="desktop-nav" aria-label="Quick navigation">
+        <a href="{% page_url 'home' %}#work">My works</a>
+        <a href="{% page_url 'home' %}#experience">Experience</a>
+        <a href="{% page_url 'home' %}#contact">Contact</a>
+      </nav>
       <div class="site-menu">
-        <button class="menu-toggle" type="button" popovertarget="site-menu-panel"
-                aria-label="Menu" aria-controls="site-menu-panel" aria-expanded="false">
-          <span class="menu-glyph" aria-hidden="true"><i></i><i></i><i></i></span>
-        </button>
+        <button class="menu-toggle" type="button" popovertarget="site-menu-panel" aria-label="Menu" aria-controls="site-menu-panel" aria-expanded="false"><span>Menu</span><span class="menu-glyph" aria-hidden="true"><i></i><i></i></span></button>
         <div class="menu-sheet" id="site-menu-panel" popover="auto">
           <nav class="main-nav" aria-label="Main navigation">
-            <a href="{% page_url 'home' %}#top">Home</a>
-            <a href="{% page_url 'home' %}#work">My works</a>
-            <a href="{% page_url 'home' %}#about">About</a>
-            <a href="{% page_url 'home' %}#experience">Experience</a>
-            <a href="{% page_url 'home' %}#skills">Skills</a>
-            <a href="{% page_url 'home' %}#contact">Contact</a>
-            <a href="https://github.com/Dishank25">GitHub</a>
+            <a href="{% page_url 'home' %}#top">Home</a><a href="{% page_url 'home' %}#work">My works</a><a href="{% page_url 'home' %}#experience">Experience</a><a href="{% page_url 'home' %}#about">About</a><a href="{% page_url 'home' %}#skills">Skills</a><a href="{% page_url 'home' %}#contact">Contact</a>
           </nav>
-          <fieldset class="theme-picker" hidden>
-            <legend>Theme</legend>
-            <label><input type="radio" name="appearance" value="abyss" checked> Abyss</label>
-            <label><input type="radio" name="appearance" value="daylight"> Daylight</label>
-          </fieldset>
+          <fieldset class="theme-picker" hidden><legend>Appearance</legend><label><input type="radio" name="appearance" value="abyss" checked> Abyss</label><label><input type="radio" name="appearance" value="daylight"> Daylight</label></fieldset>
         </div>
       </div>
     </div>
   </header>
   {% block main %}{% endblock %}
-  <footer>
-    <div class="shell">
-      <a class="brand" href="{% page_url 'home' %}#top">
-        {% include 'portfolio/manta.html' %}<span>{{ site.name }}</span>
-      </a>
-      <a class="return" href="#top">Back to the surface</a>
-    </div>
-  </footer>
-  {% include "portfolio/assistant.html" %}
+  <footer><div class="shell"><span>Designed around the work. Built with Django.</span><a href="#top">Back to top</a></div></footer>
+  {% include 'portfolio/assistant.html' %}
 </body>
 </html>
