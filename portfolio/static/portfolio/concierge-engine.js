@@ -204,16 +204,16 @@
       if (/\b(resume|cv|résumé)\b/.test(q)) {
         return answer("His professional timeline and education are published in the portfolio. For a résumé file, contact Dishank directly.", [section("experience"), ...contact().slice(0,1)]);
       }
-      const exchangeQuestion = /\b(thailand|exchange|study abroad|studied abroad|international program)\b/.test(q);
+      const exchangeQuestion = /\b(ait|asian institute of technology|thailand|exchange|study abroad|studied abroad|international program)\b/.test(q);
       const exchangeFollowUp = lastTopic === "exchange" && /\b(when|where|what year|which|how long|how many|duration|dates|host|university|college|activities|learned)\b/.test(q) && !/\b(degree|btech|b tech|projects?|skills?|work|role|job)\b/.test(q);
       if (exchangeQuestion || exchangeFollowUp) {
         focus = [];
         lastTopic = "exchange";
         const exchange = site.education.find(item => item.kind === "exchange");
         if (!exchange) return unavailable();
-        let text = "Dishank took part in a student exchange program in " + exchange.institution + ".";
-        if (/\b(when|what year|which year|date|dates|host|university|institution|college|how long|duration|activities|courses|learn|learned)\b/.test(q)) {
-          text += " His portfolio lists the country. For the host institution, dates or program details, you can ask him directly.";
+        let text = "Dishank took part in a student exchange program at " + exchange.institution + ".";
+        if (/\b(when|what year|which year|date|dates|how long|duration|activities|courses|learn|learned)\b/.test(q)) {
+          text += " His portfolio does not list the exchange dates or detailed program activities.";
         }
         return answer(text, [section("experience")], ["Where did he earn his degree?", "What has he built?"]);
       }

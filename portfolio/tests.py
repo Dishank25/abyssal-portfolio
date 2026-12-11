@@ -53,7 +53,7 @@ class PortfolioTests(SimpleTestCase):
         parser.feed(home.content.decode())
         data = json.loads("".join(parser.index_text))
         exchange = next(item for item in data["education"] if item["kind"] == "exchange")
-        self.assertEqual(exchange["institution"], "Thailand")
+        self.assertEqual(exchange["institution"], "AIT (Asian Institute of Technology), Thailand")
         self.assertFalse(exchange["date"])
 
     def test_home_and_individual_projects(self):
