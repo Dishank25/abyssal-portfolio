@@ -9,7 +9,7 @@
       <h1 id="hero-title">{{ site.name }}</h1>
       <p class="hero-lead">{{ site.hero.lead }}</p>
       <p class="hero-summary">{{ site.hero.summary }}</p>
-      <div class="identity-links">{% for link in site.contact.links %}<a href="{{ link.url }}">{{ link.label }}</a>{% endfor %}</div>
+      <div class="identity-links"><a href="#work">View AI projects</a>{% for link in site.contact.links %}<a href="{{ link.url }}">{{ link.label }}</a>{% endfor %}</div>
       <figure class="hero-visual"><picture><source media="(prefers-reduced-motion: reduce)" srcset="{% asset_url 'assets/observatory.webp' %}"><img src="{% asset_url 'assets/observatory-breathing.svg' %}" data-fallback="{% asset_url 'assets/observatory.webp' %}" alt="Dishank’s illustrated character in the Abyssal Observatory." width="1920" height="711"></picture><figcaption>Abyssal Observatory</figcaption></figure>
       <nav class="section-nav" aria-label="On this page"><a href="#work"><span>01</span>My works</a><a href="#experience"><span>02</span>Experience</a><a href="#about"><span>03</span>About & skills</a><a href="#contact"><span>04</span>Get in touch</a></nav>
       <p class="identity-note">Applied AI, with a clear path from input to outcome.</p>
@@ -18,7 +18,7 @@
   <div class="portfolio-content">
     <section class="work section" id="work" aria-labelledby="work-title">
       <div class="section-heading"><div><p class="section-kicker">01 / Projects</p><h2 id="work-title">My works</h2></div><span class="section-count">09 projects</span></div>
-      <p class="section-intro">Search, structured documents, and recommendations. The decisions behind the systems I build.</p>
+      <p class="section-intro">Three case studies: how I test retrieval, validate extracted data, and choose ranking signals.</p>
       <div class="featured-projects">
       {% for project in site.projects %}{% if project.featured %}
         <article class="project featured-project" id="{{ project.id }}">
@@ -34,7 +34,7 @@
         </article>
       {% endif %}{% endfor %}
       </div>
-      <div class="archive-heading"><h3>Also built & explored</h3><span>05 more</span></div>
+      <div class="archive-heading"><h3>Also built & explored</h3><span>06 more</span></div>
       <div class="project-archive">
       {% for project in site.projects %}{% if not project.featured %}
         <article class="project" id="{{ project.id }}"><a class="project-link" href="{% page_url 'study' project.id %}" aria-labelledby="project-title-{{ project.id }} project-action-{{ project.id }}"><div><p class="project-label">{{ project.status }}</p><h3 id="project-title-{{ project.id }}">{{ project.title }}</h3><p class="project-intro">{{ project.intro }}</p></div><span class="project-action" id="project-action-{{ project.id }}">View project</span></a></article>

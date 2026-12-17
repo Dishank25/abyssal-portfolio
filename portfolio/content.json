@@ -3,8 +3,8 @@
   "role": "AI Engineer",
   "location": "Noida, India",
   "hero": {
-    "lead": "I’m an AI Engineer with 2 years of experience, building applications for search, document processing, and recommendations.",
-    "summary": "Python and FastAPI services, evaluated retrieval systems, and practical tools for business users."
+    "lead": "I build Python systems for retrieval, document extraction, and recommendations.",
+    "summary": "Nearly two years across AI and software development, with a focus on offline evaluation, predictable fallbacks, and outputs people can verify."
   },
   "about": {
     "paragraphs": [
@@ -71,7 +71,7 @@
       "diagram": "assets/faq-routing.svg",
       "featured": true,
       "status": "Portfolio prototype",
-      "result": "Documented offline evaluation: 53/53 strict FAQ-key tests and 62/63 response-behavior tests passed.",
+      "result": "Passed 53/53 strict offline checks (40 expected FAQ IDs and 13 refusals) and 62/63 broader response-behavior checks.",
       "sections": [
         {
           "heading": "Problem",
@@ -88,14 +88,91 @@
         {
           "heading": "Offline evaluation",
           "paragraphs": [
-            "To check the router, I used a labeled offline test set. Each answerable example points to its expected FAQ identifier. The evaluation can catch a persuasive reply that came from the wrong policy. Other examples check whether the system declines a question outside its scope."
+            "The strict suite has 40 answerable cases with named FAQ IDs and 13 refusal cases. It passed 53/53. A fluent answer drawn from the wrong FAQ counts as a miss.",
+            "The separate broader suite passed 62/63. The remaining case expected an FAQ answer for a customer-support request that the router sent to human handoff."
           ]
         }
       ],
       "contribution_label": "My contribution",
       "contribution": "FAQ routing across exact, semantic and alias matches, with labeled offline evaluation.",
       "limitations": [
-        "Evaluation covers the labeled offline test set. Performance on new policies requires separate evaluation."
+        "These are offline test-suite results, not live accuracy. Transactional flows use mock clients. New policies require separate evaluation."
+      ]
+    },
+    {
+      "id": "veterinary-records",
+      "title": "Veterinary document extraction",
+      "category": "Structured data",
+      "intro": "A FastAPI pipeline that extracts and validates pet, treatment, and follow-up records from veterinary PDFs.",
+      "paragraphs": [
+        "A veterinary document can hold a pet’s details, its treatment, and its next follow-up in the same file. I built a service that extracts those records, validates the fields, and writes each record type to its own Excel sheet. The structure lets a reviewer inspect a follow-up without reading the whole PDF again."
+      ],
+      "tags": [
+        "Python",
+        "FastAPI",
+        "PDF extraction",
+        "Structured outputs"
+      ],
+      "links": [],
+      "featured": true,
+      "status": "Applied AI project",
+      "result": "Validated records are split into reviewable Excel sheets. Field validation checks structure; extraction accuracy was not benchmarked here.",
+      "sections": [
+        {
+          "heading": "Problem",
+          "paragraphs": [
+            "A veterinary document can hold a pet’s details, its treatment, and its next follow-up in the same file."
+          ]
+        },
+        {
+          "heading": "Implementation and review",
+          "paragraphs": [
+            "I built a service that extracts those records, validates the fields, and writes each record type to its own Excel sheet. The structure lets a reviewer inspect a follow-up without reading the whole PDF again."
+          ]
+        }
+      ],
+      "contribution_label": "My contribution",
+      "contribution": "I built the FastAPI extraction and validation flow, including retries, fallbacks, and structured logging.",
+      "limitations": [
+        "The exported workbook supports review against the original PDF. Field validation checks the output structure; extraction accuracy is not benchmarked in this case study."
+      ]
+    },
+    {
+      "id": "recommendations",
+      "title": "Product recommendations",
+      "category": "Applied machine learning",
+      "intro": "A collaborative-filtering recommender that compares purchase quantity, order frequency, and hybrid ranking on about 188,000 sales records.",
+      "paragraphs": [
+        "I used cosine similarity to find customers with similar purchase histories, then collected products their peers had bought. Ranking by quantity gave occasional bulk purchases too much influence. I switched the ranking signal to order frequency and excluded anything the customer had already purchased."
+      ],
+      "tags": [
+        "Collaborative filtering",
+        "Cosine similarity",
+        "Ranking"
+      ],
+      "links": [],
+      "featured": true,
+      "status": "Applied ML project",
+      "result": "I used order frequency to reduce the influence of one-off bulk orders. The record count shows dataset size; no production uplift was measured here.",
+      "sections": [
+        {
+          "heading": "Retrieval approach",
+          "paragraphs": [
+            "I used cosine similarity to find customers with similar purchase histories, then collected products their peers had bought."
+          ]
+        },
+        {
+          "heading": "Ranking decision",
+          "paragraphs": [
+            "A large one-off purchase can dominate a quantity-based ranking. I compared quantity, order frequency, and a hybrid signal. Ranking by frequency makes repeat purchases count more than one unusually large order.",
+            "The recommender excludes products the customer has already purchased. The case study shows the ranking decision, not measured production uplift."
+          ]
+        }
+      ],
+      "contribution_label": "My contribution",
+      "contribution": "I built the customer–product representation, used cosine similarity to find peers, and compared three ranking signals.",
+      "limitations": [
+        "The ~188,000 records describe dataset size. The case study does not establish production uplift, and the underlying sales data is not published."
       ]
     },
     {
@@ -129,9 +206,9 @@
       ],
       "diagram": "assets/confidence-gate.svg",
       "demo": "confidence",
-      "featured": true,
+      "featured": false,
       "status": "Portfolio prototype",
-      "result": "Weak matches take a fixed fallback path without calling the language model.",
+      "result": "A weak top match returns a fixed response without calling the language model. Its threshold is a retrieval rule, not a calibrated confidence score.",
       "sections": [
         {
           "heading": "Request and retrieval",
@@ -203,81 +280,6 @@
       "limitations": [
         "GitHub Pages serves the static export. Django runs separately for development and page generation.",
         "Abby searches the published portfolio in the visitor’s browser; her answers are limited to that content."
-      ]
-    },
-    {
-      "id": "veterinary-records",
-      "title": "Veterinary document extraction",
-      "category": "Structured data",
-      "intro": "A FastAPI pipeline that extracts and validates pet, treatment, and follow-up records from veterinary PDFs.",
-      "paragraphs": [
-        "A veterinary document can hold a pet’s details, its treatment, and its next follow-up in the same file. I built a service that extracts those records, validates the fields, and writes each record type to its own Excel sheet. The structure lets a reviewer inspect a follow-up without reading the whole PDF again."
-      ],
-      "tags": [
-        "Python",
-        "FastAPI",
-        "PDF extraction",
-        "Structured outputs"
-      ],
-      "links": [],
-      "featured": true,
-      "status": "Applied AI project",
-      "result": "Validated record types are exported to separate Excel sheets for review.",
-      "sections": [
-        {
-          "heading": "Problem",
-          "paragraphs": [
-            "A veterinary document can hold a pet’s details, its treatment, and its next follow-up in the same file."
-          ]
-        },
-        {
-          "heading": "Implementation and review",
-          "paragraphs": [
-            "I built a service that extracts those records, validates the fields, and writes each record type to its own Excel sheet. The structure lets a reviewer inspect a follow-up without reading the whole PDF again."
-          ]
-        }
-      ],
-      "contribution_label": "My contribution",
-      "contribution": "PDF record extraction, field validation and separate Excel exports for pet, treatment and follow-up data.",
-      "limitations": [
-        "The exported workbook supports review against the original PDF. Field validation checks the output structure; extraction accuracy is not benchmarked in this case study."
-      ]
-    },
-    {
-      "id": "recommendations",
-      "title": "Product recommendations",
-      "category": "Applied machine learning",
-      "intro": "A purchase-history recommender using cosine similarity and order-frequency ranking.",
-      "paragraphs": [
-        "I used cosine similarity to find customers with similar purchase histories, then collected products their peers had bought. Ranking by quantity gave occasional bulk purchases too much influence. I switched the ranking signal to order frequency and excluded anything the customer had already purchased."
-      ],
-      "tags": [
-        "Collaborative filtering",
-        "Cosine similarity",
-        "Ranking"
-      ],
-      "links": [],
-      "featured": true,
-      "status": "Applied ML project",
-      "result": "Order-frequency ranking reduces the influence of one-off bulk purchases and excludes products a customer has already purchased.",
-      "sections": [
-        {
-          "heading": "Retrieval approach",
-          "paragraphs": [
-            "I used cosine similarity to find customers with similar purchase histories, then collected products their peers had bought."
-          ]
-        },
-        {
-          "heading": "Ranking decision",
-          "paragraphs": [
-            "Ranking by quantity gave occasional bulk purchases too much influence. I switched the ranking signal to order frequency and excluded anything the customer had already purchased."
-          ]
-        }
-      ],
-      "contribution_label": "My contribution",
-      "contribution": "Customer-similarity retrieval, order-frequency ranking and exclusion of previously purchased products.",
-      "limitations": [
-        "This case study describes the development approach; it does not claim production uplift. The underlying customer data is not published."
       ]
     },
     {
